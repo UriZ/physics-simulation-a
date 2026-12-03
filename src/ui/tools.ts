@@ -295,11 +295,10 @@ export class PointerController {
   }
 
   private baseDesc(position: Vec2): Omit<BodyDesc, 'shape'> {
-    return {
-      position,
-      material: this.app.material,
-      tags: [],
-    }
+    const desc: Omit<BodyDesc, 'shape'> = { position, tags: [] }
+    // An empty picker means "no material", not a material named "".
+    if (this.app.material) desc.material = this.app.material
+    return desc
   }
 
   private finishCreate(start: Vec2, end: Vec2): void {

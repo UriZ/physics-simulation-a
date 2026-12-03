@@ -402,3 +402,52 @@ describe('extras', () => {
     expect(w.getBody('tmp')).toBeUndefined()
   })
 })
+
+describe('one-way platform events', () => {
+  it('reports contact events only for the solid side', () => {
+    const scene = (startY: number, vy: number): Scene => ({
+      version: 1,
+      world: { gravity: { x: 0, y: 0 } },
+      bodies: [
+        {
+          id: 'plat',
+          shape: { kind: 'box', width: 4, height: 0.2 },
+          position: { x: 0, y: 0 },
+          static: true,
+          oneWay: { x: 0, y: 1 },
+          tags: ['platform'],
+        },
+        {
+          id: 'b',
+          shape: { kind: 'box', width: 0.4, height: 0.4 },
+          position: { x: 0, y: startY },
+          velocity: { x: 0, y: vy },
+          restitution: 0,
+          tags: ['player'],
+        },
+      ],
+      rules: [
+        {
+          id: 'landed',
+          when: { event: 'contact', a: 'player', b: 'platform' },
+          then: [{ do: 'score', amount: 1 }],
+        },
+      ],
+    })
+
+    const landing = loadScene(scene(2, -3))
+    const landed: string[] = []
+    landing.on('contactBegin', () => landed.push('begin'))
+    steps(landing, 90)
+    expect(landed.length).toBeGreaterThan(0)
+    expect(landing.score()).toBeGreaterThan(0)
+
+    const passing = loadScene(scene(-2, 3))
+    const through: string[] = []
+    passing.on('contactBegin', () => through.push('begin'))
+    steps(passing, 90)
+    expect(through.length).toBe(0)
+    expect(passing.score()).toBe(0)
+    expect(passing.getBody('b')!.position.y).toBeGreaterThan(1)
+  })
+})

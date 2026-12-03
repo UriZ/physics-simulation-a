@@ -43,6 +43,13 @@ export class Contact {
   sensor: boolean
   /** disabled by a one-way platform for the current step */
   disabled = false
+  /**
+   * Once a one-way platform has let a body start passing through, it must keep
+   * letting it through until the shapes separate: halfway through, the deepest
+   * separating axis flips and the platform would otherwise turn solid around
+   * the body.
+   */
+  passingThrough = false
   friction = 0
   restitution = 0
   tangentSpeed = 0
@@ -187,6 +194,7 @@ export class ContactManager {
     c.disabled = false
 
     if (!mf) {
+      c.passingThrough = false
       if (c.touching) this.endContact(c)
       return
     }
@@ -206,9 +214,18 @@ export class ContactManager {
       return
     }
 
-    // One-way platforms.
+    // One-way platforms: a contact whose normal points the wrong way is
+    // treated as absent, so it neither solves nor reports a begin event (and
+    // reports an end if it was touching a moment ago).
     if (a.oneWay && wm.normal.x * a.oneWay.x + wm.normal.y * a.oneWay.y < 0.05) c.disabled = true
     if (b.oneWay && -(wm.normal.x * b.oneWay.x + wm.normal.y * b.oneWay.y) < 0.05) c.disabled = true
+    if (c.passingThrough && (a.oneWay || b.oneWay)) c.disabled = true
+    if (c.disabled) {
+      c.passingThrough = true
+      if (c.touching) this.endContact(c)
+      c.manifold = null
+      return
+    }
 
     c.friction = mixFriction(a.friction, b.friction)
     c.restitution = mixRestitution(a.restitution, b.restitution)
@@ -239,7 +256,7 @@ export class ContactManager {
       })
     }
     c.points = next
-    if (!wasTouching && !c.disabled) this.beganThisStep.push(c)
+    if (!wasTouching) this.beganThisStep.push(c)
   }
 
   /** World-space manifold of a contact for the current transforms. */

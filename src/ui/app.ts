@@ -99,7 +99,11 @@ export class App {
   // ---- world lifecycle ----------------------------------------------------
 
   private setWorld(scene: Scene): void {
-    this.world = loadScene(scene) as WorldImpl
+    this.adoptWorld(loadScene(scene) as WorldImpl)
+  }
+
+  private adoptWorld(world: WorldImpl): void {
+    this.world = world
     this.world.name = this.sceneName
     this.renderer.clearTrails()
     if (this.selected && !this.world.rawBody(this.selected)) this.selected = null
@@ -108,19 +112,28 @@ export class App {
     this.onChange()
   }
 
-  /** Replace the current scene. Becomes the reset point. */
+  /**
+   * Replace the current scene. Becomes the reset point. A scene that fails to
+   * build (duplicate ids, a joint naming a missing body) throws without
+   * disturbing the world that is already running.
+   */
   load(scene: Scene, name?: string, options: { fit?: boolean; pushUndo?: boolean } = {}): void {
+    const copy = cloneScene(scene)
+    const next = loadScene(copy) as WorldImpl
     if (options.pushUndo !== false) this.undoStack.push(this.currentSceneForHistory())
     this.sceneName = name ?? scene.name ?? 'scene'
-    this.initialScene = cloneScene(scene)
+    this.initialScene = copy
     this.rewind.clear()
     this.rewindIndex = null
-    this.setWorld(this.initialScene)
+    this.adoptWorld(next)
     if (options.fit !== false) this.fitView()
   }
 
   /** Reload the current scene from its initial state. */
   reset(): void {
+    // Resetting throws away whatever was built since the scene loaded, so
+    // leave an undo point behind.
+    this.undoStack.push(this.currentSceneForHistory())
     this.rewind.clear()
     this.rewindIndex = null
     this.setWorld(this.initialScene)
