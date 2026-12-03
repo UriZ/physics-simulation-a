@@ -55,7 +55,7 @@ export {
 export type { Manifold, ManifoldPoint, WorldManifold } from './collide'
 export { buildShapes, computeMass, shapeAABB } from './shapes'
 export type { Shape, MassData } from './shapes'
-export { DistanceJoint, RevoluteJoint, Joint, WORLD_BODY } from './joints'
+export { DistanceJoint, RevoluteJoint, MouseJoint, Joint, WORLD_BODY } from './joints'
 export { inRegion } from './fields'
 export { raycastWorld } from './raycast'
 export * as vec from './math'

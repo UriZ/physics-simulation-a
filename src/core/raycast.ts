@@ -19,7 +19,17 @@ export function raycastWorld(
   let best: RaycastHit | null = null
   let bestT = maxDistance
 
+  // Cheap rejection box around the ray, so a raycast over a few hundred
+  // bodies costs a few hundred comparisons rather than a transform per shape.
+  const far = Number.isFinite(maxDistance) ? maxDistance : 1e9
+  const rMinX = Math.min(origin.x, origin.x + d.x * far)
+  const rMaxX = Math.max(origin.x, origin.x + d.x * far)
+  const rMinY = Math.min(origin.y, origin.y + d.y * far)
+  const rMaxY = Math.max(origin.y, origin.y + d.y * far)
+
   for (const b of bodies) {
+    if (b.aabb.minX > rMaxX || b.aabb.maxX < rMinX) continue
+    if (b.aabb.minY > rMaxY || b.aabb.maxY < rMinY) continue
     if (filter && !filter(b)) continue
     for (const s of b.shapes) {
       // Work in the body's local frame.

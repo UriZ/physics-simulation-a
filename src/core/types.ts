@@ -134,6 +134,26 @@ export type JointDesc =
       /** EXTENSION: joint is removed when its impulse exceeds this (N*s). */
       breakImpulse?: number
     }
+  /**
+   * EXTENSION: soft point-to-point drag constraint used by the editor's
+   * "grab" tool. The body is pulled towards `target` by a spring with a
+   * bounded force, so a dragged body still collides and shoves the world.
+   */
+  | {
+      kind: 'mouse'
+      a: string
+      b?: null
+      /** world-space point to pull towards; update with setJointTarget() */
+      target: Vec2
+      /** world-space point on the body that is held, default its centre */
+      anchor?: Vec2
+      /** maximum force in newtons, default 1000 * body mass */
+      maxForce?: number
+      /** spring frequency in Hz, default 5 */
+      stiffness?: number
+      /** damping ratio, default 0.7 */
+      damping?: number
+    }
 // motorSpeed and limits describe `a` relative to `b`, positive counter-clockwise.
 // Joint anchors are given in world coordinates as of the moment the joint is created.
 

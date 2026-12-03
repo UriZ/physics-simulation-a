@@ -26,7 +26,8 @@ export abstract class Joint {
     this.desc = desc
     this.a = a
     this.b = b
-    if (desc.breakImpulse !== undefined) this.breakImpulse = desc.breakImpulse
+    const breakable = desc as { breakImpulse?: number }
+    if (breakable.breakImpulse !== undefined) this.breakImpulse = breakable.breakImpulse
   }
 
   /** Anchor offset from a body's centre of mass, in world space. */
@@ -416,3 +417,121 @@ function applyImpulsePair(
 }
 
 export const BAUMGARTE_JOINT = BAUMGARTE
+
+// ---------------------------------------------------------------------------
+// Mouse joint: a soft, force-limited point constraint towards a moving target
+// ---------------------------------------------------------------------------
+
+export class MouseJoint extends Joint {
+  localAnchor: Vec2
+  target: Vec2
+  maxForce: number
+  stiffness: number
+  damping: number
+  impulseX = 0
+  impulseY = 0
+  private rA: Vec2 = { x: 0, y: 0 }
+  private k00 = 0
+  private k01 = 0
+  private k11 = 0
+  private gamma = 0
+  private betaX = 0
+  private betaY = 0
+
+  constructor(desc: Extract<JointDesc, { kind: 'mouse' }>, a: Body) {
+    super(desc, a, WORLD_BODY)
+    const anchor = desc.anchor ?? desc.target
+    this.localAnchor = toLocal(anchor, a.position, a.angle)
+    this.target = { x: desc.target.x, y: desc.target.y }
+    this.maxForce = desc.maxForce ?? 1000 * Math.max(a.mass, 0.01)
+    this.stiffness = desc.stiffness ?? 5
+    this.damping = desc.damping ?? 0.7
+  }
+
+  setTarget(p: Vec2): void {
+    this.target.x = p.x
+    this.target.y = p.y
+    this.a.wake()
+  }
+
+  override prepare(h: number, warmStart: boolean): void {
+    const a = this.a
+    this.rA = this.armFor(a, this.localAnchor)
+    const mass = Math.max(a.mass, 1e-6)
+    const omega = 2 * Math.PI * this.stiffness
+    const d = 2 * mass * this.damping * omega
+    const k = mass * omega * omega
+    let gamma = h * (d + h * k)
+    gamma = gamma !== 0 ? 1 / gamma : 0
+    this.gamma = gamma
+    const beta = h * k * gamma
+
+    const anchorX = a.worldCenter.x + this.rA.x
+    const anchorY = a.worldCenter.y + this.rA.y
+    this.betaX = beta * (anchorX - this.target.x)
+    this.betaY = beta * (anchorY - this.target.y)
+
+    const mA = a.invMass
+    const iA = a.invInertia
+    this.k00 = mA + iA * this.rA.y * this.rA.y + gamma
+    this.k01 = -iA * this.rA.x * this.rA.y
+    this.k11 = mA + iA * this.rA.x * this.rA.x + gamma
+
+    if (warmStart) {
+      a.velocity.x += mA * this.impulseX
+      a.velocity.y += mA * this.impulseY
+      a.angularVelocity += iA * (this.rA.x * this.impulseY - this.rA.y * this.impulseX)
+    } else {
+      this.impulseX = 0
+      this.impulseY = 0
+    }
+  }
+
+  override solveVelocity(h: number): void {
+    const a = this.a
+    const vx = a.velocity.x - a.angularVelocity * this.rA.y
+    const vy = a.velocity.y + a.angularVelocity * this.rA.x
+    const bx = vx + this.betaX + this.gamma * this.impulseX
+    const by = vy + this.betaY + this.gamma * this.impulseY
+    const det = this.k00 * this.k11 - this.k01 * this.k01
+    if (Math.abs(det) < 1e-12) return
+    const inv = 1 / det
+    let px = -inv * (this.k11 * bx - this.k01 * by)
+    let py = -inv * (this.k00 * by - this.k01 * bx)
+
+    const oldX = this.impulseX
+    const oldY = this.impulseY
+    this.impulseX += px
+    this.impulseY += py
+    const maxImpulse = h * this.maxForce
+    const mag = Math.hypot(this.impulseX, this.impulseY)
+    if (mag > maxImpulse) {
+      const s = maxImpulse / mag
+      this.impulseX *= s
+      this.impulseY *= s
+    }
+    px = this.impulseX - oldX
+    py = this.impulseY - oldY
+
+    a.velocity.x += a.invMass * px
+    a.velocity.y += a.invMass * py
+    a.angularVelocity += a.invInertia * (this.rA.x * py - this.rA.y * px)
+  }
+
+  override solvePosition(): boolean {
+    return true
+  }
+
+  override totalImpulse(): number {
+    return Math.hypot(this.impulseX, this.impulseY)
+  }
+
+  override saveState(): Record<string, number> {
+    return { impulseX: this.impulseX, impulseY: this.impulseY }
+  }
+
+  override loadState(s: Record<string, number>): void {
+    this.impulseX = s.impulseX ?? 0
+    this.impulseY = s.impulseY ?? 0
+  }
+}

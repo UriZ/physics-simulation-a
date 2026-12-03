@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>2D Physics Sandbox</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235b8dd9'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="toolbar">
+        <div class="group">
+          <button id="btn-play" data-testid="play" data-testid-alt="pause" title="Play / Pause (Space)">
+            <span class="icon">▶</span><span class="label">Play</span>
+          </button>
+          <button id="btn-step" data-testid="step" title="Single step (.)">⏭<span class="label">Step</span></button>
+          <button id="btn-reset" data-testid="reset" title="Reset scene (R)">⟲<span class="label">Reset</span></button>
+        </div>
+        <div class="group" id="tool-group">
+          <button data-testid="tool-select" data-tool="select" title="Select / grab (1)">⬚<span class="label">Select</span></button>
+          <button data-testid="tool-circle" data-tool="circle" title="Circle (2)">●<span class="label">Circle</span></button>
+          <button data-testid="tool-box" data-tool="box" title="Box (3)">■<span class="label">Box</span></button>
+          <button data-testid="tool-polygon" data-tool="polygon" title="Polygon (4)">⬟<span class="label">Polygon</span></button>
+          <button data-testid="tool-joint" data-tool="joint" title="Distance joint (5)">⚯<span class="label">Joint</span></button>
+          <button data-testid="tool-field" data-tool="field" title="Radial field (6)">◎<span class="label">Field</span></button>
+        </div>
+        <div class="group">
+          <label class="field" title="Material for new bodies">
+            <span>Material</span>
+            <select id="material-select" data-testid="material-select"></select>
+          </label>
+          <button id="btn-delete" data-testid="delete" title="Delete selected (Del)">🗑<span class="label">Delete</span></button>
+        </div>
+        <div class="group">
+          <label class="field">
+            <span>Scene</span>
+            <select id="scene-menu" data-testid="scene-menu"></select>
+          </label>
+          <button id="btn-save" data-testid="save-scene" title="Save scene as JSON (Ctrl+S)">⭳<span class="label">Save</span></button>
+          <button id="btn-open" data-testid="load-scene" title="Open a scene file (Ctrl+O)">⭱<span class="label">Open</span></button>
+          <input type="file" id="file-input" accept="application/json,.json" hidden />
+        </div>
+        <div class="group">
+          <button id="btn-undo" data-testid="undo" title="Undo (Ctrl+Z)">↶</button>
+          <button id="btn-redo" data-testid="redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+          <label class="field" title="Time scale">
+            <span>Speed</span>
+            <select id="speed-select" data-testid="speed">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+            </select>
+          </label>
+          <button id="btn-help" data-testid="help" title="Keyboard shortcuts (?)">?</button>
+        </div>
+      </header>
+
+      <main id="stage">
+        <canvas id="viewport" data-testid="viewport"></canvas>
+        <div id="drop-hint">Drop a scene .json here</div>
+        <div id="toast" role="status" aria-live="polite"></div>
+        <div id="hint-bar"></div>
+      </main>
+
+      <aside id="sidebar">
+        <section class="panel" id="inspector" data-testid="inspector">
+          <h2>Inspector</h2>
+          <div id="inspector-body"></div>
+        </section>
+
+        <section class="panel" id="debug-hud" data-testid="debug-hud">
+          <h2>Debug</h2>
+          <div id="hud-stats"></div>
+          <div id="hud-toggles"></div>
+          <div id="rewind-row">
+            <label class="field">
+              <span>Rewind</span>
+              <input type="range" id="rewind-slider" data-testid="rewind" min="0" max="0" value="0" />
+            </label>
+            <span id="rewind-label">live</span>
+          </div>
+        </section>
+
+        <section class="panel" id="rules-panel" data-testid="rule-editor">
+          <h2>Rules <span id="score-badge" data-testid="score">0</span></h2>
+          <div id="rules-list"></div>
+          <button id="btn-add-rule" data-testid="add-rule">+ Add rule</button>
+        </section>
+      </aside>
+    </div>
+
+    <div id="help-overlay" hidden>
+      <div class="help-card">
+        <h2>Keyboard &amp; mouse</h2>
+        <div id="help-content"></div>
+        <button id="help-close">Close</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

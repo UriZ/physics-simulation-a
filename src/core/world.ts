@@ -10,7 +10,7 @@ import {
   storeImpulses,
 } from './contact'
 import { applyFields, type FieldHandle } from './fields'
-import { DistanceJoint, Joint, RevoluteJoint, WORLD_BODY } from './joints'
+import { DistanceJoint, Joint, MouseJoint, RevoluteJoint, WORLD_BODY } from './joints'
 import { toWorld } from './math'
 import { Rng } from './rng'
 import { raycastWorld } from './raycast'
@@ -187,7 +187,14 @@ export class WorldImpl implements World {
     const handle = `joint:${this.nextHandleNum++}`
     const a = this.byId.get(desc.a)
     if (!a) throw new Error(`joint references unknown body: ${desc.a}`)
-    const b = desc.b === null ? WORLD_BODY : this.byId.get(desc.b)
+    if (desc.kind === 'mouse') {
+      const mouse = new MouseJoint(desc, a)
+      mouse.handle = handle
+      this.jointList.push(mouse)
+      mouse.wake()
+      return handle
+    }
+    const b = desc.b === null || desc.b === undefined ? WORLD_BODY : this.byId.get(desc.b)
     if (!b) throw new Error(`joint references unknown body: ${desc.b}`)
     const joint: Joint =
       desc.kind === 'distance' ? new DistanceJoint(desc, a, b) : new RevoluteJoint(desc, a, b)
@@ -225,6 +232,12 @@ export class WorldImpl implements World {
       this.ruleList.splice(ri, 1)
       for (let i = 0; i < this.ruleList.length; i++) this.ruleList[i].index = i
     }
+  }
+
+  /** EXTENSION: move a mouse joint's target (used by the editor's grab tool). */
+  setJointTarget(handle: string, target: Vec2): void {
+    const j = this.jointList.find((x) => x.handle === handle)
+    if (j instanceof MouseJoint) j.setTarget(target)
   }
 
   /** EXTENSION: live joint list (for rendering and the UI). */
@@ -287,9 +300,15 @@ export class WorldImpl implements World {
   }
 
   stats(): WorldStats {
+    // Count every touching non-sensor pair, including pairs that are asleep
+    // (those are skipped by the solver but are still real contacts).
+    let contactCount = 0
+    for (const c of this.contactMgr.contacts.values()) {
+      if (c.touching && !c.sensor) contactCount++
+    }
     return {
       bodyCount: this.bodyList.length,
-      contactCount: this.contactMgr.active.length,
+      contactCount,
       steps: this.stepCount,
       stepTimeMs: this.lastStepMs,
     }
@@ -790,7 +809,8 @@ export class WorldImpl implements World {
       return d
     })
 
-    const joints: JointDesc[] = this.jointList.map((j) => {
+    const persistentJoints = this.jointList.filter((j) => !(j instanceof MouseJoint))
+    const joints: JointDesc[] = persistentJoints.map((j) => {
       if (j instanceof DistanceJoint) {
         const base = j.desc as Extract<JointDesc, { kind: 'distance' }>
         return {
@@ -862,7 +882,7 @@ export class WorldImpl implements World {
           age: b.age,
         })),
         contacts,
-        joints: this.jointList.map((j, i) => ({ index: i, ...j.saveState() })),
+        joints: persistentJoints.map((j, i) => ({ index: i, ...j.saveState() })),
         ruleTimers: this.ruleList.map((r, i) => ({ index: i, timer: r.timer })),
       },
     }
