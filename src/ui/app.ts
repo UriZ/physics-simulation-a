@@ -84,7 +84,6 @@ export class App {
   private frameTimes: number[] = []
   private accumulator = 0
   private lastFrame = 0
-  private listeners: Array<() => void> = []
   /** fired after any change the panels should redraw for */
   onChange: () => void = () => {}
   toast: (msg: string, isError?: boolean) => void = () => {}
@@ -100,8 +99,6 @@ export class App {
   // ---- world lifecycle ----------------------------------------------------
 
   private setWorld(scene: Scene): void {
-    for (const off of this.listeners) off()
-    this.listeners = []
     this.world = loadScene(scene) as WorldImpl
     this.world.name = this.sceneName
     this.renderer.clearTrails()

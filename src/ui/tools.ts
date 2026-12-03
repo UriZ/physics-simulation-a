@@ -61,8 +61,23 @@ export class PointerController {
     }
   }
 
+  /**
+   * Pointer capture is best-effort: Chrome throws NotFoundError when the
+   * event was synthesised (as an automation script does) rather than coming
+   * from a real pointer, and an uncaught error there would kill the gesture.
+   */
+  private capture(id: number, on: boolean): void {
+    try {
+      const c = this.app.canvas
+      if (on) c.setPointerCapture(id)
+      else if (c.hasPointerCapture(id)) c.releasePointerCapture(id)
+    } catch {
+      /* synthetic pointer: nothing to capture */
+    }
+  }
+
   private onDown = (e: PointerEvent): void => {
-    this.app.canvas.setPointerCapture(e.pointerId)
+    this.capture(e.pointerId, true)
     const screen = this.local(e)
     const w = this.world(e)
     this.pointers.set(e.pointerId, {
@@ -242,9 +257,7 @@ export class PointerController {
   private onUp = (e: PointerEvent): void => {
     const p = this.pointers.get(e.pointerId)
     this.pointers.delete(e.pointerId)
-    if (this.app.canvas.hasPointerCapture(e.pointerId)) {
-      this.app.canvas.releasePointerCapture(e.pointerId)
-    }
+    this.capture(e.pointerId, false)
     const app = this.app
     const w = this.world(e)
 

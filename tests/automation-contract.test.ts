@@ -64,7 +64,11 @@ function stubCanvas(): void {
     bottom: 688,
     toJSON: () => ({}),
   })) as unknown as HTMLElement['getBoundingClientRect']
-  HTMLCanvasElement.prototype.setPointerCapture = () => undefined
+  // Chrome throws NotFoundError for pointer ids it did not issue, which is
+  // exactly what a script dispatching synthetic PointerEvents produces.
+  HTMLCanvasElement.prototype.setPointerCapture = () => {
+    throw new DOMException('No active pointer with the given id is found.', 'NotFoundError')
+  }
   HTMLCanvasElement.prototype.releasePointerCapture = () => undefined
   HTMLCanvasElement.prototype.hasPointerCapture = () => false
 }
@@ -314,6 +318,96 @@ describe('automation contract (SPEC 7)', () => {
       box.click()
       expect(app.layers[key], id).toBe(before)
     }
+  })
+
+  it('drags a body with synthetic pointer events, as a physical constraint', async () => {
+    const h = hook()
+    const app = (window as unknown as { __app: { world: { rawJoints(): unknown[] } } }).__app
+    h.loadScene({
+      version: 1,
+      name: 'drag-test',
+      bodies: [
+        {
+          id: 'floor',
+          shape: { kind: 'box', width: 20, height: 1 },
+          position: { x: 0, y: -0.5 },
+          static: true,
+        },
+        { id: 'crate', shape: { kind: 'box', width: 1, height: 1 }, position: { x: 0, y: 0.5 } },
+        { id: 'target', shape: { kind: 'box', width: 1, height: 1 }, position: { x: 2.2, y: 0.5 } },
+      ],
+    })
+    await settle()
+    h.play()
+    const canvas = h.canvas()
+    const rect = canvas.getBoundingClientRect()
+    const send = (type: string, world: { x: number; y: number }): void => {
+      const s = h.worldToScreen(world)
+      canvas.dispatchEvent(
+        new PointerEvent(type, {
+          pointerId: 7,
+          pointerType: 'mouse',
+          isPrimary: true,
+          button: 0,
+          buttons: type === 'pointerup' ? 0 : 1,
+          clientX: rect.left + s.x,
+          clientY: rect.top + s.y,
+          bubbles: true,
+        }),
+      )
+    }
+
+    send('pointerdown', { x: 0, y: 0.5 })
+    expect(h.selected()).toBe('crate')
+    // A mouse joint now holds the body: the drag is a constraint, not a teleport.
+    expect(app.world.rawJoints().length).toBe(1)
+
+    for (let i = 1; i <= 24; i++) {
+      send('pointermove', { x: i * 0.1, y: 0.5 })
+      h.stepOnce()
+    }
+    const crate = h.world.getBody('crate')!
+    expect(crate.position.x).toBeGreaterThan(0.5)
+    // The dragged body pushed the other one along instead of passing through.
+    expect(h.world.getBody('target')!.position.x).toBeGreaterThan(2.3)
+
+    send('pointerup', { x: 2.4, y: 0.5 })
+    expect(app.world.rawJoints().length).toBe(0)
+    h.pause()
+  })
+
+  it('creates a circle by dragging with the circle tool', async () => {
+    const h = hook()
+    h.pause()
+    const before = h.world.bodies().length
+    document.querySelector<HTMLButtonElement>('[data-testid="tool-circle"]')!.click()
+    const canvas = h.canvas()
+    const rect = canvas.getBoundingClientRect()
+    const send = (type: string, world: { x: number; y: number }): void => {
+      const s = h.worldToScreen(world)
+      canvas.dispatchEvent(
+        new PointerEvent(type, {
+          pointerId: 9,
+          pointerType: 'mouse',
+          isPrimary: true,
+          button: 0,
+          clientX: rect.left + s.x,
+          clientY: rect.top + s.y,
+          bubbles: true,
+        }),
+      )
+    }
+    send('pointerdown', { x: -3, y: 4 })
+    send('pointermove', { x: -3, y: 4.6 })
+    send('pointerup', { x: -3, y: 4.6 })
+    expect(h.world.bodies().length).toBe(before + 1)
+    const made = h.world.getBody(h.selected()!)!
+    expect(made.position.x).toBeCloseTo(-3, 6)
+    expect(made.position.y).toBeCloseTo(4, 6)
+    // Radius 0.6 m at the default density of 1 kg/m^2 (this scene has no
+    // material table, so the material picker falls back to the default).
+    expect(made.mass).toBeCloseTo(Math.PI * 0.36, 5)
+    document.querySelector<HTMLButtonElement>('[data-testid="tool-select"]')!.click()
   })
 
   it('produced no console.error while doing all of that', () => {
