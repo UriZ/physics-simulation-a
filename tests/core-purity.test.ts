@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -53,4 +54,26 @@ describe('core isolation (SPEC 1.3 / 1.4)', () => {
     const src = fs.readFileSync(path.join(CORE, 'world.ts'), 'utf8')
     expect(src.includes('performance')).toBe(true)
   })
+})
+
+describe('core is importable outside a bundler (SPEC 1.3)', () => {
+  it('runs a simulation under plain node with type stripping', () => {
+    const script = `
+      const m = await import('./src/core/index.ts')
+      const w = m.createWorld()
+      w.addBody({ id: 'g', shape: { kind: 'box', width: 20, height: 1 },
+                  position: { x: 0, y: -0.5 }, static: true })
+      w.addBody({ id: 'b', shape: { kind: 'circle', radius: 0.5 }, position: { x: 0, y: 5 } })
+      for (let i = 0; i < 120; i++) w.step()
+      process.stdout.write(JSON.stringify(w.getBody('b')))
+    `
+    const out = execFileSync(
+      process.execPath,
+      ['--experimental-strip-types', '--input-type=module', '--eval', script],
+      { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
+    )
+    const body = JSON.parse(out) as { position: { y: number }; asleep: boolean }
+    expect(body.position.y).toBeCloseTo(0.495, 2)
+    expect(body.asleep).toBe(true)
+  }, 20000)
 })

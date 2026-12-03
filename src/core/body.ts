@@ -1,7 +1,7 @@
-import type { AABB } from './math'
-import { toWorld } from './math'
-import { buildShapes, computeMass, shapeAABB, shapeMinExtent, type Shape } from './shapes'
-import type { BodyDesc, BodyState, Vec2 } from './types'
+import type { AABB } from './math.ts'
+import { toWorld } from './math.ts'
+import { buildShapes, computeMass, shapeAABB, shapeMinExtent, type Shape } from './shapes.ts'
+import type { BodyDesc, BodyState, Vec2 } from './types.ts'
 
 export const DEFAULT_DENSITY = 1
 export const DEFAULT_RESTITUTION = 0.2

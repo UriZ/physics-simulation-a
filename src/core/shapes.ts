@@ -1,6 +1,6 @@
-import type { AABB } from './math'
-import { normalize, rotate } from './math'
-import type { CompoundPart, PrimitiveShapeDesc, ShapeDesc, Vec2 } from './types'
+import type { AABB } from './math.ts'
+import { normalize, rotate } from './math.ts'
+import type { CompoundPart, PrimitiveShapeDesc, ShapeDesc, Vec2 } from './types.ts'
 
 /**
  * Internal shape representation. Every primitive is reduced to either a circle

@@ -1,4 +1,4 @@
-import type { Body } from './body'
+import type { Body } from './body.ts'
 
 export interface Pair {
   a: Body

@@ -77,11 +77,11 @@ function stubFetchFromDisk(): void {
   globalThis.fetch = (async (input: RequestInfo | URL) => {
     const url = String(input)
     const m = /scenes\/([A-Za-z0-9._-]+\.json)$/.exec(url)
-    if (!m) return { ok: false, status: 404, json: async () => ({}) } as Response
+    if (!m) return { ok: false, status: 404, text: async () => '' } as Response
     const file = path.join(ROOT, 'scenes', m[1])
-    if (!fs.existsSync(file)) return { ok: false, status: 404, json: async () => ({}) } as Response
+    if (!fs.existsSync(file)) return { ok: false, status: 404, text: async () => '' } as Response
     const text = fs.readFileSync(file, 'utf8')
-    return { ok: true, status: 200, json: async () => JSON.parse(text) } as Response
+    return { ok: true, status: 200, text: async () => text } as Response
   }) as typeof fetch
 }
 

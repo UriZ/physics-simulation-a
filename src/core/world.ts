@@ -1,6 +1,6 @@
-import { Body, DEFAULT_DENSITY, DEFAULT_FRICTION, DEFAULT_RESTITUTION } from './body'
-import { Broadphase } from './broadphase'
-import { emptyWorldManifold, LINEAR_SLOP } from './collide'
+import { Body, DEFAULT_DENSITY, DEFAULT_FRICTION, DEFAULT_RESTITUTION } from './body.ts'
+import { Broadphase } from './broadphase.ts'
+import { emptyWorldManifold, LINEAR_SLOP } from './collide.ts'
 import {
   Contact,
   ContactManager,
@@ -8,12 +8,12 @@ import {
   solveContactPositions,
   solveContactVelocities,
   storeImpulses,
-} from './contact'
-import { applyFields, type FieldHandle } from './fields'
-import { DistanceJoint, Joint, MouseJoint, RevoluteJoint, WORLD_BODY } from './joints'
-import { toWorld } from './math'
-import { Rng } from './rng'
-import { raycastWorld } from './raycast'
+} from './contact.ts'
+import { applyFields, type FieldHandle } from './fields.ts'
+import { DistanceJoint, Joint, MouseJoint, RevoluteJoint, WORLD_BODY } from './joints.ts'
+import { toWorld } from './math.ts'
+import { Rng } from './rng.ts'
+import { raycastWorld } from './raycast.ts'
 import type {
   BodyDesc,
   BodyState,
@@ -30,7 +30,7 @@ import type {
   World,
   WorldOptions,
   WorldStats,
-} from './types'
+} from './types.ts'
 
 const SLEEP_LINEAR = 0.012
 const SLEEP_ANGULAR = 0.08

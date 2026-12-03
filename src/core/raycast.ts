@@ -1,6 +1,6 @@
-import type { Body } from './body'
-import { rotate, toLocal } from './math'
-import type { RaycastHit, Vec2 } from './types'
+import type { Body } from './body.ts'
+import { rotate, toLocal } from './math.ts'
+import type { RaycastHit, Vec2 } from './types.ts'
 
 /**
  * Nearest-hit raycast against every body. `direction` need not be normalised;

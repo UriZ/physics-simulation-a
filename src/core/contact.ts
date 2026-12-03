@@ -1,5 +1,5 @@
-import type { Body } from './body'
-import { canCollide, type Pair } from './broadphase'
+import type { Body } from './body.ts'
+import { canCollide, type Pair } from './broadphase.ts'
 import {
   collideShapes,
   emptyWorldManifold,
@@ -7,9 +7,9 @@ import {
   worldManifold as wmFn,
   type Manifold,
   type WorldManifold,
-} from './collide'
-import { rotate, toWorld } from './math'
-import type { Vec2 } from './types'
+} from './collide.ts'
+import { rotate, toWorld } from './math.ts'
+import type { Vec2 } from './types.ts'
 
 const MAX_LINEAR_CORRECTION = 0.2
 const BAUMGARTE = 0.2

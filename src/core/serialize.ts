@@ -1,5 +1,5 @@
-import type { Scene, World, WorldOptions } from './types'
-import { WorldImpl } from './world'
+import type { Scene, World, WorldOptions } from './types.ts'
+import { WorldImpl } from './world.ts'
 
 export function createWorld(options: WorldOptions = {}): World {
   return new WorldImpl(options)

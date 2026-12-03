@@ -27,21 +27,21 @@ export type {
   MaterialDesc,
   SceneRuntime,
   RaycastHit,
-} from './types'
+} from './types.ts'
 
-export { createWorld, loadScene, cloneScene } from './serialize'
+export { createWorld, loadScene, cloneScene } from './serialize.ts'
 
 // ---- additional exports (the UI and the tests use these) ----
-export { WorldImpl } from './world'
-export { Body } from './body'
-export { Rng } from './rng'
-export { Broadphase } from './broadphase'
+export { WorldImpl } from './world.ts'
+export { Body } from './body.ts'
+export { Rng } from './rng.ts'
+export { Broadphase } from './broadphase.ts'
 export {
   Contact,
   ContactManager,
   mixFriction,
   mixRestitution,
-} from './contact'
+} from './contact.ts'
 export {
   collideCircles,
   collidePolygonCircle,
@@ -51,11 +51,11 @@ export {
   emptyWorldManifold,
   LINEAR_SLOP,
   SPECULATIVE_MARGIN,
-} from './collide'
-export type { Manifold, ManifoldPoint, WorldManifold } from './collide'
-export { buildShapes, computeMass, shapeAABB } from './shapes'
-export type { Shape, MassData } from './shapes'
-export { DistanceJoint, RevoluteJoint, MouseJoint, Joint, WORLD_BODY } from './joints'
-export { inRegion } from './fields'
-export { raycastWorld } from './raycast'
-export * as vec from './math'
+} from './collide.ts'
+export type { Manifold, ManifoldPoint, WorldManifold } from './collide.ts'
+export { buildShapes, computeMass, shapeAABB } from './shapes.ts'
+export type { Shape, MassData } from './shapes.ts'
+export { DistanceJoint, RevoluteJoint, MouseJoint, Joint, WORLD_BODY } from './joints.ts'
+export { inRegion } from './fields.ts'
+export { raycastWorld } from './raycast.ts'
+export * as vec from './math.ts'

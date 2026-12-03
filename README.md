@@ -15,7 +15,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # static bundle in dist/
 npm run preview    # serve the built bundle
-npm test           # 114 tests (vitest)
+npm test           # 116 tests (vitest)
 npm run scenes     # re-author the benchmark scenes in scenes/
 ```
 
@@ -46,6 +46,8 @@ below the viewport on narrow screens.
 
 ```
 src/core/      the simulation. No DOM, no window, no canvas, no imports from outside src/core.
+               Imports carry explicit .ts extensions so the module can also be loaded by
+               plain `node --experimental-strip-types`, with no bundler.
   types.ts       the public type surface (SPEC §2) plus clearly marked extensions
   math.ts        Vec2 helpers, rotations, AABB
   rng.ts         seeded mulberry32; the only source of randomness in the step path

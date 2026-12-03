@@ -10,7 +10,7 @@ leaves a 2 mm gap between balls (§6 note), sleeping is island-based so a 300-bo
 stay technically awake while at rest (§4 note), and cross-machine bit-identity depends on the
 JS engine's `Math.cos`/`sin` (§1 note).
 
-`npm test` → **114 tests, 12 files, all passing**.
+`npm test` → **116 tests, 12 files, all passing**.
 
 ---
 
@@ -20,7 +20,7 @@ JS engine's `Math.cos`/`sin` (§1 note).
 |---|---|---|
 | 1.1 | TypeScript + Vite; `npm install && npm run dev`, `npm run build`, `npm test`; Chrome; Node 22 | **done** |
 | 1.2 | No third-party physics/collision/linear-algebra/spatial-index library | **done** — zero runtime dependencies at all (`"dependencies"` is absent from package.json); dev deps are only typescript, vite, vitest, jsdom |
-| 1.3 | `src/core/` imports nothing outside itself, no DOM/window/rAF/canvas; public surface in `src/core/index.ts` | **done** — enforced by `tests/core-purity.test.ts`, which scans every core source for outside imports and browser globals |
+| 1.3 | `src/core/` imports nothing outside itself, no DOM/window/rAF/canvas; public surface in `src/core/index.ts` | **done** — enforced by `tests/core-purity.test.ts`, which scans every core source for outside imports and browser globals, and then runs a simulation by importing `src/core/index.ts` from a plain `node --experimental-strip-types` process with no bundler involved (core-internal imports carry explicit `.ts` extensions for exactly that reason) |
 | 1.4 | Determinism: fixed timestep, no `Math.random`/`Date.now`/unordered iteration in the step path | **done** — same test bans those identifiers in core; broadphase pairs and the solver contact list are explicitly sorted by body index. See the caveat below |
 | 1.5 | Units: m, kg, s, rad; +Y up; default gravity `{0, -9.81}` | **done** |
 | 1.6 | Honest STATUS.md | **done** — this file |
@@ -224,7 +224,7 @@ by stem. Each has a test asserting it does what its name says (`tests/scenes.tes
 | 1 | The working application | **done** |
 | 2 | `src/core/` honouring §1.3 and exporting §2 exactly | **done** |
 | 3 | The eight scenes in `scenes/` | **done** |
-| 4 | An automated test suite run by `npm test`, written alongside the code | **done** — 114 tests in 12 files, committed incrementally with the code they cover |
+| 4 | An automated test suite run by `npm test`, written alongside the code | **done** — 116 tests in 12 files, committed incrementally with the code they cover |
 | 5 | `README.md` plus the §7 hooks | **done** |
 | 6 | `STATUS.md` | **done** — this file |
 

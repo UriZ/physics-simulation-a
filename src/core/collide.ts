@@ -1,6 +1,6 @@
-import { normalize, rotate, toLocal, toWorld } from './math'
-import type { Shape } from './shapes'
-import type { Vec2 } from './types'
+import { normalize, rotate, toLocal, toWorld } from './math.ts'
+import type { Shape } from './shapes.ts'
+import type { Vec2 } from './types.ts'
 
 export const LINEAR_SLOP = 0.005
 /**

@@ -1,4 +1,4 @@
-import type { Vec2 } from './types'
+import type { Vec2 } from './types.ts'
 
 export const v = (x = 0, y = 0): Vec2 => ({ x, y })
 export const clone = (a: Vec2): Vec2 => ({ x: a.x, y: a.y })

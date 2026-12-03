@@ -1,6 +1,6 @@
-import { Body, DEFAULT_DENSITY, DEFAULT_FRICTION, DEFAULT_RESTITUTION } from './body'
-import { clamp, rotate, toLocal } from './math'
-import type { JointDesc, Vec2 } from './types'
+import { Body, DEFAULT_DENSITY, DEFAULT_FRICTION, DEFAULT_RESTITUTION } from './body.ts'
+import { clamp, rotate, toLocal } from './math.ts'
+import type { JointDesc, Vec2 } from './types.ts'
 
 const ANGULAR_SLOP = (2 / 180) * Math.PI
 const MAX_LINEAR_CORRECTION = 0.2

@@ -24,8 +24,17 @@ export function sceneUrl(ref: string): string {
 export async function fetchScene(ref: string): Promise<Scene> {
   const url = new URL(sceneUrl(ref), document.baseURI).toString()
   const res = await fetch(url)
-  if (!res.ok) throw new Error(`could not load ${url} (HTTP ${res.status})`)
-  return validateScene(await res.json())
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
+  const text = await res.text()
+  let data: unknown
+  try {
+    data = JSON.parse(text)
+  } catch {
+    // A dev server usually answers an unknown path with index.html rather
+    // than a 404, so say what actually went wrong.
+    throw new Error(`no scene at ${url}`)
+  }
+  return validateScene(data)
 }
 
 export function validateScene(data: unknown): Scene {

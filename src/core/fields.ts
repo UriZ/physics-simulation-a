@@ -1,6 +1,6 @@
-import type { Body } from './body'
-import { toWorld } from './math'
-import type { FieldDesc, Region, Vec2 } from './types'
+import type { Body } from './body.ts'
+import { toWorld } from './math.ts'
+import type { FieldDesc, Region, Vec2 } from './types.ts'
 
 export interface FieldHandle {
   handle: string
