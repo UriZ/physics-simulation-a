@@ -10,11 +10,11 @@ import type { DebugLayers } from './ui/renderer'
 
 const SHORTCUTS: Array<[string, string]> = [
   ['Space', 'Play / pause'],
+  ['Middle / right / Alt + drag', 'Pan the view'],
   ['.', 'Single step (while paused)'],
   ['R', 'Reset the scene'],
   ['1 … 6', 'Select / circle / box / polygon / joint / field tool'],
   ['Click + drag', 'Create a shape, or grab a body while running'],
-  ['Drag empty space', 'Pan — also middle, right or Alt + drag'],
   ['Wheel / pinch', 'Zoom at the cursor'],
   ['Enter', 'Finish the polygon being drawn'],
   ['Esc', 'Cancel the current drawing or placement'],
@@ -50,11 +50,7 @@ function boot(): void {
 
   // ---- toolbar -----------------------------------------------------------
   const playBtn = qs<HTMLButtonElement>('#btn-play')
-  // The spec allows one control to carry both ids.
-  playBtn.setAttribute('data-testid', 'play')
-  playBtn.setAttribute('data-testid-pause', 'pause')
-  const pauseAlias = el('span', { 'data-testid': 'pause', hidden: 'hidden' })
-  playBtn.append(pauseAlias)
+  const pauseBtn = qs<HTMLButtonElement>('#btn-pause')
 
   const toolButtons = [...document.querySelectorAll<HTMLButtonElement>('#tool-group button')]
   const sceneMenu = qs<HTMLSelectElement>('#scene-menu')
@@ -105,7 +101,8 @@ function boot(): void {
     b.addEventListener('click', () => setTool(b.dataset.tool ?? 'select'))
   }
 
-  playBtn.addEventListener('click', () => app.togglePlay())
+  playBtn.addEventListener('click', () => app.play())
+  pauseBtn.addEventListener('click', () => app.pause())
   qs('#btn-step').addEventListener('click', () => app.stepOnce())
   qs('#btn-reset').addEventListener('click', () => {
     app.reset()
@@ -209,7 +206,8 @@ function boot(): void {
 
     if (e.key === ' ') {
       e.preventDefault()
-      pointer.spaceHeld = true
+      app.togglePlay()
+      return
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       e.preventDefault()
@@ -284,14 +282,6 @@ function boot(): void {
     }
   })
 
-  window.addEventListener('keyup', (e) => {
-    if (e.key === ' ') {
-      pointer.spaceHeld = false
-      const target = e.target as HTMLElement | null
-      if (!(target && /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName))) app.togglePlay()
-    }
-  })
-
   // ---- panel refresh -----------------------------------------------------
   let lastSelected: string | null = null
   let lastRuleCount = -1
@@ -303,8 +293,7 @@ function boot(): void {
     lastSelected = app.selected
     lastRuleCount = app.world.rawRules().length
     playBtn.classList.toggle('active', !app.paused)
-    playBtn.querySelector('.icon')!.textContent = app.paused ? '▶' : '❙❙'
-    playBtn.querySelector('.label')!.textContent = app.paused ? 'Play' : 'Pause'
+    pauseBtn.classList.toggle('active', app.paused)
     undoBtn.disabled = !app.undoStack.canUndo
     redoBtn.disabled = !app.undoStack.canRedo
   }

@@ -23,7 +23,6 @@ export class PointerController {
   private jointStart: { bodyId: string; point: Vec2 } | null = null
   private moveOffset: Vec2 = { x: 0, y: 0 }
   private pinchStart = { dist: 0, zoom: 1 }
-  spaceHeld = false
 
   constructor(private app: App) {
     const c = app.canvas
@@ -88,7 +87,7 @@ export class PointerController {
     }
 
     const app = this.app
-    const panRequested = e.button === 1 || e.button === 2 || this.spaceHeld || e.altKey
+    const panRequested = e.button === 1 || e.button === 2 || e.altKey
 
     if (panRequested) {
       this.mode = 'pan'
