@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "name": "domino-rules",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "wood": {
+      "density": 0.7,
+      "restitution": 0.2,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.3,
+      "friction": 0.25
+    },
+    "ice": {
+      "density": 0.9,
+      "restitution": 0.05,
+      "friction": 0.02
+    },
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.7
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 40,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "material": "stone",
+      "friction": 0.7,
+      "restitution": 0,
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "id": "domino0",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": -6,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino1",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": -5.28,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino2",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": -4.5600000000000005,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino3",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": -3.84,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino4",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": -3.12,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino5",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": -2.4000000000000004,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino6",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": -1.6799999999999997,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino7",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": -0.96,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino8",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": -0.2400000000000002,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino9",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": 0.47999999999999954,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino10",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": 1.1999999999999993,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "domino11",
+      "shape": {
+        "kind": "box",
+        "width": 0.16,
+        "height": 1.2
+      },
+      "position": {
+        "x": 1.92,
+        "y": 0.6
+      },
+      "material": "wood",
+      "friction": 0.7,
+      "restitution": 0.02,
+      "tags": [
+        "domino"
+      ]
+    },
+    {
+      "id": "pusher",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.3
+      },
+      "position": {
+        "x": -8.5,
+        "y": 1.4
+      },
+      "velocity": {
+        "x": 4.5,
+        "y": 0
+      },
+      "material": "steel",
+      "friction": 0.4,
+      "restitution": 0.1,
+      "tags": [
+        "pusher"
+      ]
+    },
+    {
+      "id": "goal",
+      "shape": {
+        "kind": "box",
+        "width": 1.1,
+        "height": 2.2
+      },
+      "position": {
+        "x": 2.95,
+        "y": 1.1
+      },
+      "static": true,
+      "sensor": true,
+      "tags": [
+        "goal"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": [
+    {
+      "id": "first-hit",
+      "when": {
+        "event": "contact",
+        "a": "pusher",
+        "b": "domino"
+      },
+      "then": [
+        {
+          "do": "score",
+          "amount": 10
+        },
+        {
+          "do": "emit",
+          "name": "chain-started"
+        }
+      ]
+    },
+    {
+      "id": "domino-fell",
+      "when": {
+        "event": "contact",
+        "a": "domino",
+        "b": "domino"
+      },
+      "then": [
+        {
+          "do": "score",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "id": "reached-goal",
+      "when": {
+        "event": "sensor",
+        "a": "goal",
+        "b": "domino"
+      },
+      "then": [
+        {
+          "do": "score",
+          "amount": 100
+        },
+        {
+          "do": "spawn",
+          "at": "contact",
+          "body": {
+            "shape": {
+              "kind": "circle",
+              "radius": 0.12
+            },
+            "position": {
+              "x": 0,
+              "y": 1.5
+            },
+            "velocity": {
+              "x": 0,
+              "y": 3
+            },
+            "material": "rubber",
+            "restitution": 0.8,
+            "lifetime": 4,
+            "tags": [
+              "confetti"
+            ]
+          }
+        },
+        {
+          "do": "destroy",
+          "target": "b"
+        }
+      ]
+    },
+    {
+      "id": "heartbeat",
+      "when": {
+        "event": "interval",
+        "everySeconds": 2
+      },
+      "then": [
+        {
+          "do": "emit",
+          "name": "tick"
+        }
+      ]
+    }
+  ]
+}

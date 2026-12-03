@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "name": "pendulum",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "wood": {
+      "density": 0.7,
+      "restitution": 0.2,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.3,
+      "friction": 0.25
+    },
+    "ice": {
+      "density": 0.9,
+      "restitution": 0.05,
+      "friction": 0.02
+    },
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.7
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 40,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "id": "bob",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.18
+      },
+      "position": {
+        "x": 0.34289780745545134,
+        "y": 3.060627287152621
+      },
+      "material": "steel",
+      "friction": 0.3,
+      "restitution": 0.2,
+      "tags": [
+        "bob"
+      ]
+    },
+    {
+      "id": "post",
+      "shape": {
+        "kind": "box",
+        "width": 0.3,
+        "height": 4
+      },
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "static": true,
+      "material": "wood",
+      "layer": 2,
+      "mask": 2,
+      "tags": [
+        "decor"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [
+    {
+      "kind": "distance",
+      "a": "bob",
+      "b": null,
+      "anchorA": {
+        "x": 0.34289780745545134,
+        "y": 3.060627287152621
+      },
+      "anchorB": {
+        "x": 0,
+        "y": 4
+      },
+      "length": 1
+    }
+  ],
+  "rules": []
+}

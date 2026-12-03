@@ -1,0 +1,5501 @@
+{
+  "version": 1,
+  "name": "stress-300",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 2024
+  },
+  "materials": {
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "wood": {
+      "density": 0.7,
+      "restitution": 0.2,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.3,
+      "friction": 0.25
+    },
+    "ice": {
+      "density": 0.9,
+      "restitution": 0.05,
+      "friction": 0.02
+    },
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.7
+    }
+  },
+  "bodies": [
+    {
+      "id": "floor",
+      "shape": {
+        "kind": "box",
+        "width": 24,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "container"
+      ]
+    },
+    {
+      "id": "wall-left",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 30
+      },
+      "position": {
+        "x": -12,
+        "y": 14.5
+      },
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "container"
+      ]
+    },
+    {
+      "id": "wall-right",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 30
+      },
+      "position": {
+        "x": 12,
+        "y": 14.5
+      },
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "container"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.25806310630403456
+      },
+      "position": {
+        "x": -10.425177030265331,
+        "y": 1.225298579391092
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4864326856564731,
+        "height": 0.4192757579451427
+      },
+      "position": {
+        "x": -9.455521696582437,
+        "y": 1.2022728952020407
+      },
+      "angle": 0.4988456116534732,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2587826280109584
+      },
+      "position": {
+        "x": -8.509553685076535,
+        "y": 1.2242658669501543
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.35897966719698166,
+        "height": 0.4431914637610317
+      },
+      "position": {
+        "x": -7.428740876745433,
+        "y": 1.1974069269374013
+      },
+      "angle": 1.3876124152154106,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.1805160775501281
+      },
+      "position": {
+        "x": -6.397574729882181,
+        "y": 1.1592729413509368
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5395868690405041,
+        "height": 0.40241289574652916
+      },
+      "position": {
+        "x": -5.480058065261692,
+        "y": 1.2599503536801784
+      },
+      "angle": 2.8183679354914624,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22563620100729168
+      },
+      "position": {
+        "x": -4.616916496809572,
+        "y": 1.1820016027707607
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5020800288161263,
+        "height": 0.358859385852702
+      },
+      "position": {
+        "x": -3.49498635366559,
+        "y": 1.1850373033247887
+      },
+      "angle": 2.0366949803381758,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.21906117984093726
+      },
+      "position": {
+        "x": -2.4603964014165105,
+        "y": 1.2288766497652976
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.42314384809229527,
+        "height": 0.4898698463570327
+      },
+      "position": {
+        "x": -1.5852382218651473,
+        "y": 1.173320577442646
+      },
+      "angle": 1.7356530047543957,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20262467427179218
+      },
+      "position": {
+        "x": -0.51679318793118,
+        "y": 1.2251905331667512
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.520028555742465,
+        "height": 0.42095861253328626
+      },
+      "position": {
+        "x": 0.49060854045674207,
+        "y": 1.1951609051786363
+      },
+      "angle": 1.3576022724639356,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2764795365929603
+      },
+      "position": {
+        "x": 1.6061494331248105,
+        "y": 1.153919645184651
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4615210014209152,
+        "height": 0.5358552032895387
+      },
+      "position": {
+        "x": 2.4079111237823962,
+        "y": 1.162497950680554
+      },
+      "angle": 3.022072996990641,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.26107906504534184
+      },
+      "position": {
+        "x": 3.6001730391569438,
+        "y": 1.185385800115764
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4625102510163561,
+        "height": 0.40910355001688004
+      },
+      "position": {
+        "x": 4.381226818375289,
+        "y": 1.1974519574828446
+      },
+      "angle": 1.1555267517559575,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2192825802695006
+      },
+      "position": {
+        "x": 5.432033187225461,
+        "y": 1.2214298042748122
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.473801001245156,
+        "height": 0.5174415664933623
+      },
+      "position": {
+        "x": 6.559599281381816,
+        "y": 1.182974885199219
+      },
+      "angle": 0.6310945939087048,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.1963836770877242
+      },
+      "position": {
+        "x": 7.4262622164934875,
+        "y": 1.2155326363351195
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5426928788656369,
+        "height": 0.3959165800455958
+      },
+      "position": {
+        "x": 8.522757127173245,
+        "y": 1.2077575208991767
+      },
+      "angle": 1.201907963811038,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28994948194362224
+      },
+      "position": {
+        "x": 9.611471025329083,
+        "y": 1.1597442756034433
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.498188670584932,
+        "height": 0.40655453705228867
+      },
+      "position": {
+        "x": 10.408982357159257,
+        "y": 1.2299838361423463
+      },
+      "angle": 0.27292676232372454,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.26442344857379796
+      },
+      "position": {
+        "x": -10.429516018163413,
+        "y": 1.9913312913477421
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3480372823728249,
+        "height": 0.38924084936734293
+      },
+      "position": {
+        "x": -9.491099646836519,
+        "y": 1.9990444276388735
+      },
+      "angle": 1.3912760038871554,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19051572270691394
+      },
+      "position": {
+        "x": -8.419863390699028,
+        "y": 1.9444950063247233
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5193490107776597,
+        "height": 0.47514585335273296
+      },
+      "position": {
+        "x": -7.4039147249981765,
+        "y": 2.030383319463581
+      },
+      "angle": 1.967265256951512,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.18204124236479402
+      },
+      "position": {
+        "x": -6.533626546803862,
+        "y": 2.0102148396521806
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.45502688040956857,
+        "height": 0.46768727235030383
+      },
+      "position": {
+        "x": -5.557896356936544,
+        "y": 2.0316166649665686
+      },
+      "angle": 0.5820352535674028,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2597338933590799
+      },
+      "position": {
+        "x": -4.427545359637588,
+        "y": 1.9568960025627167
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.42603456893935804,
+        "height": 0.47260598318651326
+      },
+      "position": {
+        "x": -3.4404829685017466,
+        "y": 1.965897009782493
+      },
+      "angle": 0.666850579289017,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.24963141789659857
+      },
+      "position": {
+        "x": -2.4726486656442286,
+        "y": 2.0339102943707257
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.40731890728697184,
+        "height": 0.4048292685998604
+      },
+      "position": {
+        "x": -1.6138248394802213,
+        "y": 1.9415197851415724
+      },
+      "angle": 1.581105193046269,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2476804180908948
+      },
+      "position": {
+        "x": -0.5872770838253201,
+        "y": 1.9725572632811963
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3989644723944366,
+        "height": 0.36420759210363035
+      },
+      "position": {
+        "x": 0.46343825498595836,
+        "y": 1.9938555060140788
+      },
+      "angle": 2.335544289685749,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2069934342149645
+      },
+      "position": {
+        "x": 1.5774092744663357,
+        "y": 1.9627047566790135
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4278429027507082,
+        "height": 0.5286120700556786
+      },
+      "position": {
+        "x": 2.5616539116576313,
+        "y": 1.9684132700227202
+      },
+      "angle": 1.2449030025441221,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2802203891426325
+      },
+      "position": {
+        "x": 3.4805092631094157,
+        "y": 1.968550350293517
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.405161470361054,
+        "height": 0.3774931755336002
+      },
+      "position": {
+        "x": 4.390210916306824,
+        "y": 1.997626311769709
+      },
+      "angle": 3.0914676081490247,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.23391538362018763
+      },
+      "position": {
+        "x": 5.4790314245037735,
+        "y": 1.9613988518342376
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.554065710362047,
+        "height": 0.419903650819324
+      },
+      "position": {
+        "x": 6.433374909982085,
+        "y": 2.005676892530173
+      },
+      "angle": 0.8617895255185941,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.23907805901952087
+      },
+      "position": {
+        "x": 7.580367781855166,
+        "y": 2.021644128365442
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5534054987551645,
+        "height": 0.34537046529818327
+      },
+      "position": {
+        "x": 8.562783639486879,
+        "y": 2.010787469344214
+      },
+      "angle": 0.40056630476014293,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.25818607522174714
+      },
+      "position": {
+        "x": 9.470858910493552,
+        "y": 2.023918106565252
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5366324632149191,
+        "height": 0.4405603226087988
+      },
+      "position": {
+        "x": 10.481064008306712,
+        "y": 2.005695669753477
+      },
+      "angle": 0.9445778736427409,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22715572494082154
+      },
+      "position": {
+        "x": -10.393482792153954,
+        "y": 2.858538564639166
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3487421959638596,
+        "height": 0.3630657361308113
+      },
+      "position": {
+        "x": -9.40998024782166,
+        "y": 2.743468771027401
+      },
+      "angle": 0.5733665635216671,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2996156423538923
+      },
+      "position": {
+        "x": -8.440886618439109,
+        "y": 2.823271113997325
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3994361850805581,
+        "height": 0.49822714680340147
+      },
+      "position": {
+        "x": -7.387054333537817,
+        "y": 2.744619471747428
+      },
+      "angle": 2.060054588513905,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19982586611062286
+      },
+      "position": {
+        "x": -6.386330320332199,
+        "y": 2.7745526173524557
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4346663775900379,
+        "height": 0.5190818417677656
+      },
+      "position": {
+        "x": -5.451844910103827,
+        "y": 2.833839427726343
+      },
+      "angle": 1.8702784074599348,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.24751878881826994
+      },
+      "position": {
+        "x": -4.490973545629531,
+        "y": 2.782187049221247
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4249791103135795,
+        "height": 0.41072652665432546
+      },
+      "position": {
+        "x": -3.6121136542782186,
+        "y": 2.8172226028330623
+      },
+      "angle": 0.7826178897821782,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.18548312120139598
+      },
+      "position": {
+        "x": -2.601865696217865,
+        "y": 2.819797021495178
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5330017910385505,
+        "height": 0.5568410292919725
+      },
+      "position": {
+        "x": -1.6178571326471864,
+        "y": 2.8058150325529274
+      },
+      "angle": 1.9166707757282877,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.23767379136756062
+      },
+      "position": {
+        "x": -0.5011559765972197,
+        "y": 2.7668933585938063
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4808147508464754,
+        "height": 0.4514920963859186
+      },
+      "position": {
+        "x": 0.5322150477208197,
+        "y": 2.838479344528168
+      },
+      "angle": 0.10536981700725144,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.26953778056427835
+      },
+      "position": {
+        "x": 1.603949082288891,
+        "y": 2.8406956811342385
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.491055935882032,
+        "height": 0.3958958527632058
+      },
+      "position": {
+        "x": 2.469008756633848,
+        "y": 2.749381322553381
+      },
+      "angle": 2.6127832246802023,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20007045093923806
+      },
+      "position": {
+        "x": 3.445583553612232,
+        "y": 2.800387900089845
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4560485831974075,
+        "height": 0.4005501321377233
+      },
+      "position": {
+        "x": 4.614221411012113,
+        "y": 2.7770007667783645
+      },
+      "angle": 0.46885501056170115,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28479925978928805
+      },
+      "position": {
+        "x": 5.536958509273827,
+        "y": 2.8111419296637177
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3792065138509497,
+        "height": 0.39964002377819274
+      },
+      "position": {
+        "x": 6.587086041029543,
+        "y": 2.8145750618446614
+      },
+      "angle": 1.9994650874379847,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2874413114134222
+      },
+      "position": {
+        "x": 7.5553590464405715,
+        "y": 2.8164761580899356
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.43828458886127925,
+        "height": 0.5529329717811198
+      },
+      "position": {
+        "x": 8.447144620995969,
+        "y": 2.8331065133586524
+      },
+      "angle": 2.1707853741527328,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.25747620343230665
+      },
+      "position": {
+        "x": 9.539859199915082,
+        "y": 2.7554017940443005
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5406294802343473,
+        "height": 0.4648371138190851
+      },
+      "position": {
+        "x": 10.489147942587733,
+        "y": 2.8530109093803913
+      },
+      "angle": 1.2532849379710913,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19644137592986224
+      },
+      "position": {
+        "x": -10.429269233923405,
+        "y": 3.6022825975902384
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4992378018191085,
+        "height": 0.4039869230613113
+      },
+      "position": {
+        "x": -9.486732033398003,
+        "y": 3.614453418022022
+      },
+      "angle": 2.3427155865247613,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2035083688236773
+      },
+      "position": {
+        "x": -8.60792917419225,
+        "y": 3.5997073541488502
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5215980140911416,
+        "height": 0.46442883337847896
+      },
+      "position": {
+        "x": -7.578909759521484,
+        "y": 3.6128422300983227
+      },
+      "angle": 0.5074688034840257,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28613403000868853
+      },
+      "position": {
+        "x": -6.432896296437829,
+        "y": 3.6229309654142714
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.46116881961468614,
+        "height": 0.3547665560804308
+      },
+      "position": {
+        "x": -5.407858457993716,
+        "y": 3.5705398299079394
+      },
+      "angle": 2.214813940370671,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.23475746632553635
+      },
+      "position": {
+        "x": -4.617233245186508,
+        "y": 3.652675497801975
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4817339770589024,
+        "height": 0.41729090436827393
+      },
+      "position": {
+        "x": -3.449649655353278,
+        "y": 3.5856411640718586
+      },
+      "angle": 2.728280247891956,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.1963190925400704
+      },
+      "position": {
+        "x": -2.4892371972836553,
+        "y": 3.5726836113072937
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4427707701548934,
+        "height": 0.530107386764139
+      },
+      "position": {
+        "x": -1.5540986642986536,
+        "y": 3.6147840869519863
+      },
+      "angle": 2.4303463134505647,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.1825709191057831
+      },
+      "position": {
+        "x": -0.5970947038009763,
+        "y": 3.6071409075893466
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5505166087625548,
+        "height": 0.3998524473048747
+      },
+      "position": {
+        "x": 0.39328031040728095,
+        "y": 3.546801206544042
+      },
+      "angle": 2.4126669945445407,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2694243220891803
+      },
+      "position": {
+        "x": 1.600225058980286,
+        "y": 3.6389125145226724
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5255679380707443,
+        "height": 0.37514403037726884
+      },
+      "position": {
+        "x": 2.486130241975188,
+        "y": 3.576412391820923
+      },
+      "angle": 1.3263204808574673,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.18150229090824724
+      },
+      "position": {
+        "x": 3.455818448085338,
+        "y": 3.653456166889519
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4559775278810412,
+        "height": 0.4335601412458346
+      },
+      "position": {
+        "x": 4.459006982278079,
+        "y": 3.583963659340516
+      },
+      "angle": 0.9840057775503415,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20888469432480633
+      },
+      "position": {
+        "x": 5.489579961635172,
+        "y": 3.550830576801673
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4144223630707711,
+        "height": 0.5077595296734945
+      },
+      "position": {
+        "x": 6.425446207206696,
+        "y": 3.6096738551370806
+      },
+      "angle": 2.5229281622676116,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2568219003919512
+      },
+      "position": {
+        "x": 7.616165459789336,
+        "y": 3.5705129864159977
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3911822400381789,
+        "height": 0.346762446067296
+      },
+      "position": {
+        "x": 8.542757656499743,
+        "y": 3.575780390091241
+      },
+      "angle": 1.0912441183776815,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19711574896238743
+      },
+      "position": {
+        "x": 9.389272954687476,
+        "y": 3.6296352255251265
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4710911545064301,
+        "height": 0.4305352905765176
+      },
+      "position": {
+        "x": 10.526648918744177,
+        "y": 3.608105204366148
+      },
+      "angle": 2.4484906552466588,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.27175414061173797
+      },
+      "position": {
+        "x": -10.538363364078105,
+        "y": 4.4330534318834545
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4076164427772165,
+        "height": 0.39785605964716525
+      },
+      "position": {
+        "x": -9.510822699125857,
+        "y": 4.386090780142695
+      },
+      "angle": 2.901294573261642,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.29051269847899674
+      },
+      "position": {
+        "x": -8.479514368083327,
+        "y": 4.378813397483901
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4020614346954972,
+        "height": 0.5522649627923966
+      },
+      "position": {
+        "x": -7.437770245335996,
+        "y": 4.455414963709191
+      },
+      "angle": 0.5069990253787391,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.27783336295746264
+      },
+      "position": {
+        "x": -6.404198121447116,
+        "y": 4.459160306360573
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4980300649488345,
+        "height": 0.5356170153897256
+      },
+      "position": {
+        "x": -5.456248118244112,
+        "y": 4.4597615180350845
+      },
+      "angle": 1.0652079911256178,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.27828939274884756
+      },
+      "position": {
+        "x": -4.581352995112538,
+        "y": 4.349812500895933
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.35927368476055566,
+        "height": 0.5037113643903286
+      },
+      "position": {
+        "x": -3.4268820969574154,
+        "y": 4.350141157777981
+      },
+      "angle": 2.239570128410986,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20791466639377176
+      },
+      "position": {
+        "x": -2.5170780243352056,
+        "y": 4.371470970558003
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.540530858784914,
+        "height": 0.44106701955664906
+      },
+      "position": {
+        "x": -1.3867658646963537,
+        "y": 4.438145740535111
+      },
+      "angle": 2.6919966771984547,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.24930107885040342
+      },
+      "position": {
+        "x": -0.41648558117449286,
+        "y": 4.3939775909762835
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.377225449886173,
+        "height": 0.3701881584664807
+      },
+      "position": {
+        "x": 0.6191131624020636,
+        "y": 4.359420657837764
+      },
+      "angle": 2.3605583704340445,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2737393494229764
+      },
+      "position": {
+        "x": 1.4411060952208936,
+        "y": 4.3598867581225935
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5198224179120735,
+        "height": 0.4406230474170298
+      },
+      "position": {
+        "x": 2.5453604527935387,
+        "y": 4.401587472362444
+      },
+      "angle": 2.9521548293954583,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28052203335799275
+      },
+      "position": {
+        "x": 3.4343864958919585,
+        "y": 4.385927498433739
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3441216825693846,
+        "height": 0.3820825154334307
+      },
+      "position": {
+        "x": 4.413530122675001,
+        "y": 4.365713536627591
+      },
+      "angle": 0.11367650797427249,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20463597684167326
+      },
+      "position": {
+        "x": 5.598825521990657,
+        "y": 4.45444840412587
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5249077510507778,
+        "height": 0.4063722460716963
+      },
+      "position": {
+        "x": 6.539397620856762,
+        "y": 4.452296556904912
+      },
+      "angle": 1.615122478345601,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.18740233822725713
+      },
+      "position": {
+        "x": 7.61258824467659,
+        "y": 4.352467123754323
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.49840963494032625,
+        "height": 0.43957900639157743
+      },
+      "position": {
+        "x": 8.542403408829124,
+        "y": 4.417072406979278
+      },
+      "angle": 2.166617636846888,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2323614587634802
+      },
+      "position": {
+        "x": 9.526422030963003,
+        "y": 4.3725053855590525
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5330343813542278,
+        "height": 0.4151433792477474
+      },
+      "position": {
+        "x": 10.391436830107123,
+        "y": 4.363314635800198
+      },
+      "angle": 2.958404659005948,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2383710363227874
+      },
+      "position": {
+        "x": -10.441490696836263,
+        "y": 5.230971333440394
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4595019229082391,
+        "height": 0.46107005883939567
+      },
+      "position": {
+        "x": -9.442661246601492,
+        "y": 5.252423013197259
+      },
+      "angle": 2.4516158534922816,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.21546183709055183
+      },
+      "position": {
+        "x": -8.499105425234884,
+        "y": 5.197428217306733
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4784683822188527,
+        "height": 0.37267800245434046
+      },
+      "position": {
+        "x": -7.465930553711951,
+        "y": 5.232670072382316
+      },
+      "angle": 2.038185969621007,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2890960287116468
+      },
+      "position": {
+        "x": -6.410218418091535,
+        "y": 5.182351775607095
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3949391981959343,
+        "height": 0.4870055581862107
+      },
+      "position": {
+        "x": -5.467708845268935,
+        "y": 5.205387703012676
+      },
+      "angle": 2.5685611063543274,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.24900699854828418
+      },
+      "position": {
+        "x": -4.589327708613127,
+        "y": 5.161809109980241
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.34439871636219327,
+        "height": 0.40853456114418807
+      },
+      "position": {
+        "x": -3.3956513753533364,
+        "y": 5.204225481422618
+      },
+      "angle": 2.8944700706622872,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28292577065527436
+      },
+      "position": {
+        "x": -2.4652339152432976,
+        "y": 5.220823757722974
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3534074052469805,
+        "height": 0.3533418647246436
+      },
+      "position": {
+        "x": -1.4002519734576344,
+        "y": 5.224461278142408
+      },
+      "angle": 1.609589173575533,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2113726089801639
+      },
+      "position": {
+        "x": -0.5783403953909874,
+        "y": 5.2222063468676065
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.35775805895216767,
+        "height": 0.34120727755595
+      },
+      "position": {
+        "x": 0.49951010463759304,
+        "y": 5.162027249820531
+      },
+      "angle": 1.8236264809513678,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.1969503604620695
+      },
+      "position": {
+        "x": 1.4990507531538606,
+        "y": 5.16287143775262
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3862121240561828,
+        "height": 0.3709188939537853
+      },
+      "position": {
+        "x": 2.5453151245228947,
+        "y": 5.171646691262723
+      },
+      "angle": 2.990002807378517,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2643823359534144
+      },
+      "position": {
+        "x": 3.5261137565225362,
+        "y": 5.178066742327064
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4894782945979387,
+        "height": 0.4718485808325932
+      },
+      "position": {
+        "x": 4.597425358258188,
+        "y": 5.18185434457846
+      },
+      "angle": 2.06377246753849,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2644463954865932
+      },
+      "position": {
+        "x": 5.496356263309718,
+        "y": 5.190335711939261
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.466637658700347,
+        "height": 0.4410522627970204
+      },
+      "position": {
+        "x": 6.569238577149808,
+        "y": 5.161996232168749
+      },
+      "angle": 2.1520358048607697,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.206774500021711
+      },
+      "position": {
+        "x": 7.548310817498714,
+        "y": 5.2433069896698
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3443759881146252,
+        "height": 0.45395909846294674
+      },
+      "position": {
+        "x": 8.403084409423172,
+        "y": 5.14896838862449
+      },
+      "angle": 0.7223935074577765,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19712319958023727
+      },
+      "position": {
+        "x": 9.603930692784488,
+        "y": 5.1875463817548
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.37076803514268253,
+        "height": 0.45672046913299713
+      },
+      "position": {
+        "x": 10.402462492324412,
+        "y": 5.161814460679889
+      },
+      "angle": 0.7169065940143791,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.21449659000150859
+      },
+      "position": {
+        "x": -10.487219618037344,
+        "y": 5.95635717068799
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5105419842898846,
+        "height": 0.3672723093302921
+      },
+      "position": {
+        "x": -9.414224105589092,
+        "y": 6.012218917524443
+      },
+      "angle": 2.8164333024033716,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19457187046296895
+      },
+      "position": {
+        "x": -8.58249272422865,
+        "y": 5.987710985178129
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.38487220485229046,
+        "height": 0.47167831244412817
+      },
+      "position": {
+        "x": -7.499351458456367,
+        "y": 5.984181073224173
+      },
+      "angle": 1.8737891928753823,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22658056939020751
+      },
+      "position": {
+        "x": -6.565756912436337,
+        "y": 6.025629951646552
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.42324914555531,
+        "height": 0.405486943400465
+      },
+      "position": {
+        "x": -5.575429189093411,
+        "y": 6.031565566314385
+      },
+      "angle": 2.2001901131267103,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2297526912856847
+      },
+      "position": {
+        "x": -4.423887866679579,
+        "y": 5.951177300540731
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.45542464354075496,
+        "height": 0.3601032585743815
+      },
+      "position": {
+        "x": -3.561947279442102,
+        "y": 6.037493812870236
+      },
+      "angle": 1.1851219026842144,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.23133708997629582
+      },
+      "position": {
+        "x": -2.4777211083471773,
+        "y": 6.033344616377727
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.44606165694072847,
+        "height": 0.40207869983278216
+      },
+      "position": {
+        "x": -1.611149890590459,
+        "y": 6.040729170190171
+      },
+      "angle": 1.6353568846184128,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2718973578047007
+      },
+      "position": {
+        "x": -0.41427075183019046,
+        "y": 6.000816714540125
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.36392077968455855,
+        "height": 0.5178330040769652
+      },
+      "position": {
+        "x": 0.6164507967606186,
+        "y": 5.972016363563017
+      },
+      "angle": 2.8422033350972433,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28866887387819584
+      },
+      "position": {
+        "x": 1.4264095029607415,
+        "y": 5.945711536165327
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3954999798536301,
+        "height": 0.35837955226190393
+      },
+      "position": {
+        "x": 2.501870124973357,
+        "y": 6.03273821222596
+      },
+      "angle": 1.4322627881798098,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.23200107713229953
+      },
+      "position": {
+        "x": 3.479112269245088,
+        "y": 5.98764926807955
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5533601158671082,
+        "height": 0.3520173122920096
+      },
+      "position": {
+        "x": 4.396924154050648,
+        "y": 6.051173084378243
+      },
+      "angle": 3.0542148761717804,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.23882738797925412
+      },
+      "position": {
+        "x": 5.457327798232436,
+        "y": 6.000810689711944
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5327149667358027,
+        "height": 0.559970994098112
+      },
+      "position": {
+        "x": 6.433858811166138,
+        "y": 6.0159151978231975
+      },
+      "angle": 1.673655617651514,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22615505377762019
+      },
+      "position": {
+        "x": 7.521376252938062,
+        "y": 5.968665707800538
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.42229733901564037,
+        "height": 0.37104711272288116
+      },
+      "position": {
+        "x": 8.521801696829497,
+        "y": 6.051563780503348
+      },
+      "angle": 1.812382370440461,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.26432287302799523
+      },
+      "position": {
+        "x": 9.511012318674474,
+        "y": 5.977429894711823
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3858939789421857,
+        "height": 0.5049197987094522
+      },
+      "position": {
+        "x": 10.50101595003158,
+        "y": 5.989474585521967
+      },
+      "angle": 0.3263129623018122,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.24349986227229237
+      },
+      "position": {
+        "x": -10.570797752626241,
+        "y": 6.809204687271268
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4902751084975899,
+        "height": 0.5539078066824005
+      },
+      "position": {
+        "x": -9.457054159659892,
+        "y": 6.809573289006949
+      },
+      "angle": 0.8657992815695998,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.21867540350183845
+      },
+      "position": {
+        "x": -8.494887426421046,
+        "y": 6.827208827361465
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.42556816369760786,
+        "height": 0.3765363491140306
+      },
+      "position": {
+        "x": -7.3986604456231,
+        "y": 6.8516160964034505
+      },
+      "angle": 2.906961636288993,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.21894230833277106
+      },
+      "position": {
+        "x": -6.495008545648306,
+        "y": 6.8364392027352014
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.39600968664977704,
+        "height": 0.42233576206490403
+      },
+      "position": {
+        "x": -5.406914088074118,
+        "y": 6.755746335331351
+      },
+      "angle": 0.23882384657754066,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.25458177572116253
+      },
+      "position": {
+        "x": -4.408909043110907,
+        "y": 6.840153083605692
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4971933460235596,
+        "height": 0.4299702239828185
+      },
+      "position": {
+        "x": -3.4964050418511032,
+        "y": 6.847801528116689
+      },
+      "angle": 2.5481374613875363,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2496311426348984
+      },
+      "position": {
+        "x": -2.6137056889384986,
+        "y": 6.81397963971831
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3895250502461568,
+        "height": 0.5464072410110384
+      },
+      "position": {
+        "x": -1.5871434633806347,
+        "y": 6.851157331988216
+      },
+      "angle": 2.627623382398052,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.21480859561823307
+      },
+      "position": {
+        "x": -0.5236997943930328,
+        "y": 6.841772809447721
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3805084888869897,
+        "height": 0.547469561691396
+      },
+      "position": {
+        "x": 0.4415591996721923,
+        "y": 6.7442505228612575
+      },
+      "angle": 2.76404767182873,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2930260400567204
+      },
+      "position": {
+        "x": 1.54208384597674,
+        "y": 6.823256062027068
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3853965746704489,
+        "height": 0.410570393386297
+      },
+      "position": {
+        "x": 2.500073228273541,
+        "y": 6.749928393699229
+      },
+      "angle": 1.9891086434333793,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2790322409011423
+      },
+      "position": {
+        "x": 3.500982954502106,
+        "y": 6.8373563463334
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.49262449788395324,
+        "height": 0.45574378227349377
+      },
+      "position": {
+        "x": 4.403410356435924,
+        "y": 6.821238317936659
+      },
+      "angle": 2.1892387288661697,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.234002506993711
+      },
+      "position": {
+        "x": 5.5699659687653185,
+        "y": 6.740656518349425
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.407884455784224,
+        "height": 0.3966832997137681
+      },
+      "position": {
+        "x": 6.618630026653409,
+        "y": 6.777267426745967
+      },
+      "angle": 0.22444908040511632,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.25371126433834434
+      },
+      "position": {
+        "x": 7.61377121200785,
+        "y": 6.841461823768914
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3838771915202961,
+        "height": 0.5362789158103988
+      },
+      "position": {
+        "x": 8.421074647568167,
+        "y": 6.839571862826125
+      },
+      "angle": 0.8603516760035332,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2802509073168039
+      },
+      "position": {
+        "x": 9.432900535278023,
+        "y": 6.7562975218798975
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4149740999192,
+        "height": 0.5321433124365286
+      },
+      "position": {
+        "x": 10.518393192216754,
+        "y": 6.782862051650882
+      },
+      "angle": 0.6500094509998536,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22906548435799776
+      },
+      "position": {
+        "x": -10.51615692447871,
+        "y": 7.592577864471823
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3546775131300092,
+        "height": 0.378850171067752
+      },
+      "position": {
+        "x": -9.54489338543266,
+        "y": 7.6209786299522975
+      },
+      "angle": 2.5030634873270223,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.24687719698995353
+      },
+      "position": {
+        "x": -8.46718931172043,
+        "y": 7.644646440790967
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3891143083479256,
+        "height": 0.48631263138260694
+      },
+      "position": {
+        "x": -7.60099802557379,
+        "y": 7.546867411341519
+      },
+      "angle": 0.22157103558585456,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19923333504237234
+      },
+      "position": {
+        "x": -6.555116437450051,
+        "y": 7.583793848743663
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.43293405904434623,
+        "height": 0.4642371494788677
+      },
+      "position": {
+        "x": -5.55314848465845,
+        "y": 7.652841042624787
+      },
+      "angle": 0.2498881432441936,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.27763829000294205
+      },
+      "position": {
+        "x": -4.416426019426435,
+        "y": 7.637757071908564
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5115607788041234,
+        "height": 0.5478971083369106
+      },
+      "position": {
+        "x": -3.4223331316560506,
+        "y": 7.54300611791201
+      },
+      "angle": 0.4635707032262328,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2837826140318066
+      },
+      "position": {
+        "x": -2.3864213970303534,
+        "y": 7.58729227533564
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.34915442567784344,
+        "height": 0.4597570664575324
+      },
+      "position": {
+        "x": -1.5670828472077847,
+        "y": 7.570773756057025
+      },
+      "angle": 2.3537413945482077,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2524311447422951
+      },
+      "position": {
+        "x": -0.42890485806390644,
+        "y": 7.581367758419365
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4802659240644426,
+        "height": 0.4388261306425557
+      },
+      "position": {
+        "x": 0.5580481647141278,
+        "y": 7.540096750939266
+      },
+      "angle": 2.639672979992158,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.24802482068538664
+      },
+      "position": {
+        "x": 1.3865802237018943,
+        "y": 7.592313053831458
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.46732217872515325,
+        "height": 0.47746667228173467
+      },
+      "position": {
+        "x": 2.55587710108608,
+        "y": 7.5563939034566285
+      },
+      "angle": 2.783031758592144,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2050836046691984
+      },
+      "position": {
+        "x": 3.577524124979973,
+        "y": 7.558432528739796
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4930188986519352,
+        "height": 0.508328319801949
+      },
+      "position": {
+        "x": 4.506340908464044,
+        "y": 7.592208005059511
+      },
+      "angle": 1.13733889985035,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.29141885532997547
+      },
+      "position": {
+        "x": 5.598944867830723,
+        "y": 7.58552806224674
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.42069369865581396,
+        "height": 0.5174264646461234
+      },
+      "position": {
+        "x": 6.454851985201239,
+        "y": 7.543672320488841
+      },
+      "angle": 2.638330261845415,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.23775753655470908
+      },
+      "position": {
+        "x": 7.394929582010954,
+        "y": 7.630877949539572
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.36653807292226703,
+        "height": 0.4894882303755731
+      },
+      "position": {
+        "x": 8.416576548013836,
+        "y": 7.627963816002012
+      },
+      "angle": 1.257494346498424,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.18793231733143329
+      },
+      "position": {
+        "x": 9.598310026396065,
+        "y": 7.59891027041711
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.34326962069142614,
+        "height": 0.3459188035177067
+      },
+      "position": {
+        "x": 10.574550938419998,
+        "y": 7.560650817630813
+      },
+      "angle": 0.685483105625671,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.29462791652418674
+      },
+      "position": {
+        "x": -10.512573167178779,
+        "y": 8.45495431878604
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3509438115311787,
+        "height": 0.43517622366081926
+      },
+      "position": {
+        "x": -9.511778678651899,
+        "y": 8.399729211805388
+      },
+      "angle": 1.9066155363157768,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20413156852126121
+      },
+      "position": {
+        "x": -8.495615136437118,
+        "y": 8.35889552431181
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5206046790722758,
+        "height": 0.3854758751578629
+      },
+      "position": {
+        "x": -7.592211813256145,
+        "y": 8.425588287748397
+      },
+      "angle": 0.7311641489959154,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2084144491329789
+      },
+      "position": {
+        "x": -6.5537614466436205,
+        "y": 8.387708639586345
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.47080986082553866,
+        "height": 0.5508490636665375
+      },
+      "position": {
+        "x": -5.59692759603262,
+        "y": 8.388559785392136
+      },
+      "angle": 1.6788668134615938,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2589367358386516
+      },
+      "position": {
+        "x": -4.49063182130456,
+        "y": 8.35565619933419
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3914709787908942,
+        "height": 0.37368132006842647
+      },
+      "position": {
+        "x": -3.420268681421876,
+        "y": 8.395289838491008
+      },
+      "angle": 2.1952688362272026,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28499533368274566
+      },
+      "position": {
+        "x": -2.38627132833004,
+        "y": 8.352594200028108
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.47754744824022055,
+        "height": 0.4471876021567732
+      },
+      "position": {
+        "x": -1.3996902930177748,
+        "y": 8.36715427659452
+      },
+      "angle": 2.2994781130075808,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2614925945084542
+      },
+      "position": {
+        "x": -0.5771276881732047,
+        "y": 8.381487040277571
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4096650938177482,
+        "height": 0.48633958678692585
+      },
+      "position": {
+        "x": 0.5543577657453715,
+        "y": 8.39486769723706
+      },
+      "angle": 3.059118206723751,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28530330874957144
+      },
+      "position": {
+        "x": 1.5269661039300262,
+        "y": 8.457394952466712
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5336879295995459,
+        "height": 0.5395205492153764
+      },
+      "position": {
+        "x": 2.4621230301074686,
+        "y": 8.40349031718448
+      },
+      "angle": 0.7553063605587886,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2807352064177394
+      },
+      "position": {
+        "x": 3.5490981202758847,
+        "y": 8.458233484122902
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.35824316582176835,
+        "height": 0.40005519418977203
+      },
+      "position": {
+        "x": 4.459737971741706,
+        "y": 8.383706045653671
+      },
+      "angle": 2.8200702754750413,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20114473552443085
+      },
+      "position": {
+        "x": 5.3982261710055175,
+        "y": 8.343453269060701
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3675934234168381,
+        "height": 0.5173633580747992
+      },
+      "position": {
+        "x": 6.426916442140937,
+        "y": 8.43308722014539
+      },
+      "angle": 1.8675373707704688,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.18249795846641062
+      },
+      "position": {
+        "x": 7.449877818133682,
+        "y": 8.377964842021466
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4885420163860545,
+        "height": 0.41795432062353943
+      },
+      "position": {
+        "x": 8.394294970743358,
+        "y": 8.448247824702412
+      },
+      "angle": 3.0809189732817557,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2523653429467231
+      },
+      "position": {
+        "x": 9.4809348465316,
+        "y": 8.35599337832071
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.42510489292908465,
+        "height": 0.5073126563802361
+      },
+      "position": {
+        "x": 10.55961172213778,
+        "y": 8.403823069436475
+      },
+      "angle": 0.8489936985324674,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2153264098148793
+      },
+      "position": {
+        "x": -10.52000582255423,
+        "y": 9.176861864589155
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.34626254417467867,
+        "height": 0.5124585414072499
+      },
+      "position": {
+        "x": -9.605083445198835,
+        "y": 9.25936359612271
+      },
+      "angle": 2.751807327272105,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.1890619749482721
+      },
+      "position": {
+        "x": -8.568389690686017,
+        "y": 9.183655352909117
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4108600575802848,
+        "height": 0.47780765869189057
+      },
+      "position": {
+        "x": -7.4214993601106105,
+        "y": 9.1666859680973
+      },
+      "angle": 1.60061860306955,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19699933402240274
+      },
+      "position": {
+        "x": -6.477730375435203,
+        "y": 9.226191129563375
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.34102642916142945,
+        "height": 0.3818515887670219
+      },
+      "position": {
+        "x": -5.449156333748252,
+        "y": 9.214193830089643
+      },
+      "angle": 0.5891215585233052,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2179570833966136
+      },
+      "position": {
+        "x": -4.509998391866684,
+        "y": 9.181023851502687
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.49322947160340846,
+        "height": 0.5418117657536641
+      },
+      "position": {
+        "x": -3.5831681646965445,
+        "y": 9.183613629722966
+      },
+      "angle": 2.5484262714062043,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.21225909375585617
+      },
+      "position": {
+        "x": -2.5197672331891954,
+        "y": 9.177596462378277
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4130008522374556,
+        "height": 0.5346615527756513
+      },
+      "position": {
+        "x": -1.4807441755011679,
+        "y": 9.213032149327919
+      },
+      "angle": 1.1979167173310301,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.24805796183645723
+      },
+      "position": {
+        "x": -0.4289067765697837,
+        "y": 9.15948182625696
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5169368351669983,
+        "height": 0.5299289907095954
+      },
+      "position": {
+        "x": 0.5012762541137635,
+        "y": 9.225663843927904
+      },
+      "angle": 0.6884188706092094,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2809295832272619
+      },
+      "position": {
+        "x": 1.4389606497064233,
+        "y": 9.22534631628543
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3836427527153865,
+        "height": 0.5266234013577924
+      },
+      "position": {
+        "x": 2.4636362559907137,
+        "y": 9.207279703970999
+      },
+      "angle": 2.8567989046155846,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2350443913321942
+      },
+      "position": {
+        "x": 3.5719960913062097,
+        "y": 9.209830258293076
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3753026876971126,
+        "height": 0.5496009204536677
+      },
+      "position": {
+        "x": 4.594452063459903,
+        "y": 9.156109047466888
+      },
+      "angle": 0.24506440567616183,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20393571289256215
+      },
+      "position": {
+        "x": 5.52992359213531,
+        "y": 9.234426816664635
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4356102713430301,
+        "height": 0.5561777774617076
+      },
+      "position": {
+        "x": 6.590015764683485,
+        "y": 9.167900855503976
+      },
+      "angle": 2.518384010288299,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.24440654053352773
+      },
+      "position": {
+        "x": 7.4453958898969,
+        "y": 9.237407504860311
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3815632523177192,
+        "height": 0.38064936371985825
+      },
+      "position": {
+        "x": 8.524620883129536,
+        "y": 9.247984490171074
+      },
+      "angle": 2.163047564481901,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.27096450557000934
+      },
+      "position": {
+        "x": 9.442281332984567,
+        "y": 9.251728461794555
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5555129039194435,
+        "height": 0.4243696672050283
+      },
+      "position": {
+        "x": 10.413336580675095,
+        "y": 9.171501207100226
+      },
+      "angle": 1.8675874508450763,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2967841900046915
+      },
+      "position": {
+        "x": -10.503533369600772,
+        "y": 9.993897617198527
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.48789783288724725,
+        "height": 0.5095130080776289
+      },
+      "position": {
+        "x": -9.512311470527202,
+        "y": 10.034512798702345
+      },
+      "angle": 1.865488127559835,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20203517633490264
+      },
+      "position": {
+        "x": -8.582691088281571,
+        "y": 9.954342310670762
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.46136179171502595,
+        "height": 0.551456766226329
+      },
+      "position": {
+        "x": -7.58089860336855,
+        "y": 9.945383137306198
+      },
+      "angle": 3.126649736117301,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2808306264225393
+      },
+      "position": {
+        "x": -6.5778331376425925,
+        "y": 10.04342393389903
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.38025664167478684,
+        "height": 0.39990750693716115
+      },
+      "position": {
+        "x": -5.386602617520839,
+        "y": 9.96161328556016
+      },
+      "angle": 0.4019534385626908,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20287604469805956
+      },
+      "position": {
+        "x": -4.407682502958924,
+        "y": 9.985121309552342
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.42922325047664345,
+        "height": 0.49348663450684405
+      },
+      "position": {
+        "x": -3.5552362379804254,
+        "y": 9.95040818749927
+      },
+      "angle": 1.2489148710488343,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28331372450105846
+      },
+      "position": {
+        "x": -2.3851021018996836,
+        "y": 10.057953929211944
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.39849720456171783,
+        "height": 0.3431168412836269
+      },
+      "position": {
+        "x": -1.5773060494288802,
+        "y": 9.99560450963676
+      },
+      "angle": 1.3481746241759713,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.29500785729847845
+      },
+      "position": {
+        "x": -0.4463054594397545,
+        "y": 9.941459067668767
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.490021771164611,
+        "height": 0.509704813119024
+      },
+      "position": {
+        "x": 0.48620154939591886,
+        "y": 9.973422343470157
+      },
+      "angle": 0.016715819846706625,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.197602550201118
+      },
+      "position": {
+        "x": 1.618088231328875,
+        "y": 10.048295158958062
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3530884217191488,
+        "height": 0.5248530130973086
+      },
+      "position": {
+        "x": 2.522791503816843,
+        "y": 9.99913345856592
+      },
+      "angle": 2.5858750036847904,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2159774439688772
+      },
+      "position": {
+        "x": 3.4197617426887152,
+        "y": 9.977253209250048
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5185518715111539,
+        "height": 0.53861447469797
+      },
+      "position": {
+        "x": 4.581828366369009,
+        "y": 10.03709108932875
+      },
+      "angle": 2.597546000274359,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.257288731187582
+      },
+      "position": {
+        "x": 5.440187955796719,
+        "y": 9.990287722749635
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4073997811833397,
+        "height": 0.44699644892476503
+      },
+      "position": {
+        "x": 6.612860877029598,
+        "y": 9.996224326202645
+      },
+      "angle": 0.028393271562299913,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20908568937331437
+      },
+      "position": {
+        "x": 7.482776911016554,
+        "y": 9.95918843603693
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.34423314950428907,
+        "height": 0.4183624620456249
+      },
+      "position": {
+        "x": 8.510109851006419,
+        "y": 10.017356203664095
+      },
+      "angle": 0.08277494486870461,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2327563154976815
+      },
+      "position": {
+        "x": 9.460925068221986,
+        "y": 9.94060556082055
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4097191683342681,
+        "height": 0.44740833544638015
+      },
+      "position": {
+        "x": 10.460144505109637,
+        "y": 9.963317631827667
+      },
+      "angle": 1.4324988782881962,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2913320813141763
+      },
+      "position": {
+        "x": -10.50074961522594,
+        "y": 10.754845857052134
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3762436512019486,
+        "height": 0.45193388044368477
+      },
+      "position": {
+        "x": -9.447692851610482,
+        "y": 10.814024633411318
+      },
+      "angle": 0.0476479396536552,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2626254150085151
+      },
+      "position": {
+        "x": -8.529972887448967,
+        "y": 10.797655700566247
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.533218210041523,
+        "height": 0.3662040524464101
+      },
+      "position": {
+        "x": -7.416595893725753,
+        "y": 10.774502820018679
+      },
+      "angle": 1.9017836246929773,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19653721410781144
+      },
+      "position": {
+        "x": -6.520517037510872,
+        "y": 10.798370686573909
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.49328754123765983,
+        "height": 0.3781267323112116
+      },
+      "position": {
+        "x": -5.600988477692008,
+        "y": 10.811809785179795
+      },
+      "angle": 1.7541161595560453,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2470053109154105
+      },
+      "position": {
+        "x": -4.427076317779719,
+        "y": 10.856127213975416
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.37472148793749516,
+        "height": 0.495770887057297
+      },
+      "position": {
+        "x": -3.5244693933054805,
+        "y": 10.833568673953415
+      },
+      "angle": 0.569994992316479,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.18414196249097586
+      },
+      "position": {
+        "x": -2.5138376075588167,
+        "y": 10.855722876079382
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.40033029007259757,
+        "height": 0.4393558113882319
+      },
+      "position": {
+        "x": -1.607680184673518,
+        "y": 10.851641054637732
+      },
+      "angle": 0.3982390976054809,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.27360151349566875
+      },
+      "position": {
+        "x": -0.4079023688845337,
+        "y": 10.808029381111265
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5494394436804578,
+        "height": 0.39105614214669915
+      },
+      "position": {
+        "x": 0.4882806039787829,
+        "y": 10.848616558732466
+      },
+      "angle": 0.10885359183474226,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.19345843431539833
+      },
+      "position": {
+        "x": 1.4109080140851438,
+        "y": 10.813936029933394
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5149363831384108,
+        "height": 0.3935191126354039
+      },
+      "position": {
+        "x": 2.417803361751139,
+        "y": 10.859993679570035
+      },
+      "angle": 1.7211724549756595,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2085733325779438
+      },
+      "position": {
+        "x": 3.475528348274529,
+        "y": 10.855152634782717
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.3466027159895748,
+        "height": 0.39652185930870476
+      },
+      "position": {
+        "x": 4.53572478460148,
+        "y": 10.755214175172151
+      },
+      "angle": 1.6671145378750003,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.26149363948032256
+      },
+      "position": {
+        "x": 5.569319862443954,
+        "y": 10.843535310504958
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.42896886528003964,
+        "height": 0.5554457770800219
+      },
+      "position": {
+        "x": 6.40467936238274,
+        "y": 10.786067095873879
+      },
+      "angle": 1.858778451594899,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2169742194470018
+      },
+      "position": {
+        "x": 7.533105210307985,
+        "y": 10.832061002980918
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.47623069144785407,
+        "height": 0.5082124143652619
+      },
+      "position": {
+        "x": 8.475242271460592,
+        "y": 10.740671182489024
+      },
+      "angle": 2.4292156833152814,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.18931078643538057
+      },
+      "position": {
+        "x": 9.605409759506584,
+        "y": 10.740738546922804
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5545976745150984,
+        "height": 0.4358214086154476
+      },
+      "position": {
+        "x": 10.383766339123248,
+        "y": 10.75945257634856
+      },
+      "angle": 1.2853907474440684,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20674845325760544
+      },
+      "position": {
+        "x": -10.40264374282211,
+        "y": 11.645486001549289
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.34319417527876794,
+        "height": 0.3499127287836746
+      },
+      "position": {
+        "x": -9.46542662397027,
+        "y": 11.568142244145275
+      },
+      "angle": 1.1850290337187064,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.28289613040164113
+      },
+      "position": {
+        "x": -8.406940897088498,
+        "y": 11.549392887121066
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4444291825825349,
+        "height": 0.4857975256582723
+      },
+      "position": {
+        "x": -7.613862532004714,
+        "y": 11.607739940360188
+      },
+      "angle": 1.7062688000300377,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.20746304981410502
+      },
+      "position": {
+        "x": -6.405454650372267,
+        "y": 11.551573970587924
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.38780730113852774,
+        "height": 0.34116564120166004
+      },
+      "position": {
+        "x": -5.610197423249483,
+        "y": 11.587613021405414
+      },
+      "angle": 2.7445730715591736,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.2802253711502999
+      },
+      "position": {
+        "x": -4.4920710258185865,
+        "y": 11.6259444049187
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.467500960896723,
+        "height": 0.35942107292357833
+      },
+      "position": {
+        "x": -3.6171616226620973,
+        "y": 11.553349734973162
+      },
+      "angle": 1.4457964298531654,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.27087825452908876
+      },
+      "position": {
+        "x": -2.410342335421592,
+        "y": 11.623588039986789
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.5370790738891811,
+        "height": 0.37641840332187715
+      },
+      "position": {
+        "x": -1.4624274861998856,
+        "y": 11.585112507157028
+      },
+      "angle": 1.1260589639385998,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.23859202944673596
+      },
+      "position": {
+        "x": -0.5728674791008234,
+        "y": 11.606486596558243
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.4983191605703906,
+        "height": 0.42151904797647155
+      },
+      "position": {
+        "x": 0.4259860116615891,
+        "y": 11.571168039971962
+      },
+      "angle": 1.9369464640863783,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "circle",
+        "radius": 0.259199543595314
+      },
+      "position": {
+        "x": 1.4405738059803843,
+        "y": 11.570585233811288
+      },
+      "material": "rubber",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    },
+    {
+      "shape": {
+        "kind": "box",
+        "width": 0.43479007943533365,
+        "height": 0.5280495238257572
+      },
+      "position": {
+        "x": 2.46461962768808,
+        "y": 11.594807973885908
+      },
+      "angle": 0.7273298736258129,
+      "material": "wood",
+      "density": 1,
+      "restitution": 0.1,
+      "friction": 0.4,
+      "tags": [
+        "pour"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": []
+}

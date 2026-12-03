@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "name": "projectile",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "wood": {
+      "density": 0.7,
+      "restitution": 0.2,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.3,
+      "friction": 0.25
+    },
+    "ice": {
+      "density": 0.9,
+      "restitution": 0.05,
+      "friction": 0.02
+    },
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.7
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 80,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "id": "shot",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.25
+      },
+      "position": {
+        "x": -14,
+        "y": 0.25
+      },
+      "velocity": {
+        "x": 11,
+        "y": 11
+      },
+      "material": "rubber",
+      "restitution": 0.5,
+      "friction": 0.3,
+      "tags": [
+        "projectile"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": []
+}

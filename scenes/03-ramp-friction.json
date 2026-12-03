@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "name": "ramp-friction",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "wood": {
+      "density": 0.7,
+      "restitution": 0.2,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.3,
+      "friction": 0.25
+    },
+    "ice": {
+      "density": 0.9,
+      "restitution": 0.05,
+      "friction": 0.02
+    },
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.7
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 60,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "id": "ramp10",
+      "shape": {
+        "kind": "box",
+        "width": 9,
+        "height": 0.4
+      },
+      "position": {
+        "x": -12,
+        "y": 2.381416799501187
+      },
+      "angle": 0.17453292519943295,
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "ramp"
+      ]
+    },
+    {
+      "id": "box10",
+      "shape": {
+        "kind": "box",
+        "width": 0.8,
+        "height": 0.8
+      },
+      "position": {
+        "x": -9.572710253002866,
+        "y": 3.4113459342408983
+      },
+      "angle": 0.17453292519943295,
+      "material": "wood",
+      "density": 1,
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "slider",
+        "slope10"
+      ]
+    },
+    {
+      "id": "ramp25",
+      "shape": {
+        "kind": "box",
+        "width": 9,
+        "height": 0.4
+      },
+      "position": {
+        "x": 0,
+        "y": 3.5017821778331477
+      },
+      "angle": 0.4363323129985824,
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "ramp"
+      ]
+    },
+    {
+      "id": "box25",
+      "shape": {
+        "kind": "box",
+        "width": 0.8,
+        "height": 0.8
+      },
+      "position": {
+        "x": 2.181245815243485,
+        "y": 5.10664404334207
+      },
+      "angle": 0.4363323129985824,
+      "material": "wood",
+      "density": 1,
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "slider",
+        "slope25"
+      ]
+    },
+    {
+      "id": "ramp40",
+      "shape": {
+        "kind": "box",
+        "width": 9,
+        "height": 0.4
+      },
+      "position": {
+        "x": 12,
+        "y": 4.4925442435894265
+      },
+      "angle": 0.6981317007977318,
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "ramp"
+      ]
+    },
+    {
+      "id": "box40",
+      "shape": {
+        "kind": "box",
+        "width": 0.8,
+        "height": 0.8
+      },
+      "position": {
+        "x": 13.786553585860139,
+        "y": 6.5629701558927565
+      },
+      "angle": 0.6981317007977318,
+      "material": "wood",
+      "density": 1,
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "slider",
+        "slope40"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": []
+}

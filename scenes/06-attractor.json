@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "name": "attractor",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": 0
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "wood": {
+      "density": 0.7,
+      "restitution": 0.2,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.3,
+      "friction": 0.25
+    },
+    "ice": {
+      "density": 0.9,
+      "restitution": 0.05,
+      "friction": 0.02
+    },
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.7
+    }
+  },
+  "bodies": [
+    {
+      "id": "star",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.8
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "static": true,
+      "material": "steel",
+      "restitution": 0.2,
+      "tags": [
+        "star"
+      ]
+    },
+    {
+      "id": "planet0",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 3,
+        "y": 0
+      },
+      "velocity": {
+        "x": 0,
+        "y": 4.47213595499958
+      },
+      "material": "stone",
+      "density": 1,
+      "restitution": 0.4,
+      "friction": 0.3,
+      "tags": [
+        "orbiter"
+      ]
+    },
+    {
+      "id": "planet1",
+      "shape": {
+        "kind": "box",
+        "width": 0.36,
+        "height": 0.36
+      },
+      "position": {
+        "x": 1.3905764746872635,
+        "y": 4.2797543233281905
+      },
+      "velocity": {
+        "x": -3.4727673829142347,
+        "y": 1.1283705231440384
+      },
+      "material": "stone",
+      "density": 1,
+      "restitution": 0.4,
+      "friction": 0.3,
+      "tags": [
+        "orbiter"
+      ]
+    },
+    {
+      "id": "planet2",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": -4.854101966249684,
+        "y": 3.5267115137548393
+      },
+      "velocity": {
+        "x": -1.858740172300923,
+        "y": -2.5583363680084634
+      },
+      "material": "stone",
+      "density": 1,
+      "restitution": 0.4,
+      "friction": 0.3,
+      "tags": [
+        "orbiter"
+      ]
+    },
+    {
+      "id": "planet3",
+      "shape": {
+        "kind": "box",
+        "width": 0.36,
+        "height": 0.36
+      },
+      "position": {
+        "x": -6.067627457812106,
+        "y": -4.4083893921935475
+      },
+      "velocity": {
+        "x": 1.6625077511098136,
+        "y": -2.2882456112707374
+      },
+      "material": "stone",
+      "density": 1,
+      "restitution": 0.4,
+      "friction": 0.3,
+      "tags": [
+        "orbiter"
+      ]
+    },
+    {
+      "id": "planet4",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.22
+      },
+      "position": {
+        "x": 2.7811529493745253,
+        "y": -8.559508646656383
+      },
+      "velocity": {
+        "x": 2.455617365942115,
+        "y": 0.7978784486061611
+      },
+      "material": "stone",
+      "density": 1,
+      "restitution": 0.4,
+      "friction": 0.3,
+      "tags": [
+        "orbiter"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "kind": "radial",
+      "center": {
+        "x": 0,
+        "y": 0
+      },
+      "strength": 60,
+      "falloff": "inverseSquare"
+    }
+  ],
+  "joints": [],
+  "rules": []
+}

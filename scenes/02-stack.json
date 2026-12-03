@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "name": "stack",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "wood": {
+      "density": 0.7,
+      "restitution": 0.2,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.3,
+      "friction": 0.25
+    },
+    "ice": {
+      "density": 0.9,
+      "restitution": 0.05,
+      "friction": 0.02
+    },
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.7
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 40,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "material": "stone",
+      "friction": 0.6,
+      "restitution": 0,
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "id": "box0",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 0.25
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "box1",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 0.75
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "box2",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 1.25
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "box3",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 1.75
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "box4",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 2.25
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "box5",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 2.75
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "box6",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 3.25
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "box7",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 3.75
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "box8",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 4.25
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    },
+    {
+      "id": "box9",
+      "shape": {
+        "kind": "box",
+        "width": 1,
+        "height": 0.5
+      },
+      "position": {
+        "x": 0,
+        "y": 4.75
+      },
+      "material": "wood",
+      "friction": 0.6,
+      "restitution": 0.05,
+      "tags": [
+        "stack"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [],
+  "rules": []
+}

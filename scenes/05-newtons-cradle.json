@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "name": "newtons-cradle",
+  "world": {
+    "gravity": {
+      "x": 0,
+      "y": -9.81
+    },
+    "fixedTimeStep": 0.016666666666666666,
+    "seed": 0
+  },
+  "materials": {
+    "rubber": {
+      "density": 1.2,
+      "restitution": 0.85,
+      "friction": 0.5
+    },
+    "wood": {
+      "density": 0.7,
+      "restitution": 0.2,
+      "friction": 0.5
+    },
+    "steel": {
+      "density": 7.8,
+      "restitution": 0.3,
+      "friction": 0.25
+    },
+    "ice": {
+      "density": 0.9,
+      "restitution": 0.05,
+      "friction": 0.02
+    },
+    "stone": {
+      "density": 2.4,
+      "restitution": 0.1,
+      "friction": 0.7
+    }
+  },
+  "bodies": [
+    {
+      "id": "ground",
+      "shape": {
+        "kind": "box",
+        "width": 40,
+        "height": 1
+      },
+      "position": {
+        "x": 0,
+        "y": -0.5
+      },
+      "static": true,
+      "material": "stone",
+      "friction": 0.5,
+      "restitution": 0,
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "id": "ball0",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.3
+      },
+      "position": {
+        "x": -2.8145442180942277,
+        "y": 3.0878945317887787
+      },
+      "material": "steel",
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "cradle"
+      ]
+    },
+    {
+      "id": "ball1",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.3
+      },
+      "position": {
+        "x": -0.602,
+        "y": 2.5
+      },
+      "material": "steel",
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "cradle"
+      ]
+    },
+    {
+      "id": "ball2",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.3
+      },
+      "position": {
+        "x": 0,
+        "y": 2.5
+      },
+      "material": "steel",
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "cradle"
+      ]
+    },
+    {
+      "id": "ball3",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.3
+      },
+      "position": {
+        "x": 0.602,
+        "y": 2.5
+      },
+      "material": "steel",
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "cradle"
+      ]
+    },
+    {
+      "id": "ball4",
+      "shape": {
+        "kind": "circle",
+        "radius": 0.3
+      },
+      "position": {
+        "x": 1.204,
+        "y": 2.5
+      },
+      "material": "steel",
+      "restitution": 1,
+      "friction": 0,
+      "tags": [
+        "cradle"
+      ]
+    }
+  ],
+  "fields": [],
+  "joints": [
+    {
+      "kind": "distance",
+      "a": "ball0",
+      "b": null,
+      "anchorA": {
+        "x": -2.8145442180942277,
+        "y": 3.0878945317887787
+      },
+      "anchorB": {
+        "x": -1.204,
+        "y": 5
+      },
+      "length": 2.5
+    },
+    {
+      "kind": "distance",
+      "a": "ball1",
+      "b": null,
+      "anchorA": {
+        "x": -0.602,
+        "y": 2.5
+      },
+      "anchorB": {
+        "x": -0.602,
+        "y": 5
+      },
+      "length": 2.5
+    },
+    {
+      "kind": "distance",
+      "a": "ball2",
+      "b": null,
+      "anchorA": {
+        "x": 0,
+        "y": 2.5
+      },
+      "anchorB": {
+        "x": 0,
+        "y": 5
+      },
+      "length": 2.5
+    },
+    {
+      "kind": "distance",
+      "a": "ball3",
+      "b": null,
+      "anchorA": {
+        "x": 0.602,
+        "y": 2.5
+      },
+      "anchorB": {
+        "x": 0.602,
+        "y": 5
+      },
+      "length": 2.5
+    },
+    {
+      "kind": "distance",
+      "a": "ball4",
+      "b": null,
+      "anchorA": {
+        "x": 1.204,
+        "y": 2.5
+      },
+      "anchorB": {
+        "x": 1.204,
+        "y": 5
+      },
+      "length": 2.5
+    }
+  ],
+  "rules": []
+}
