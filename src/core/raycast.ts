@@ -13,7 +13,7 @@ export function raycastWorld(
   maxDistance = Infinity,
   filter?: (b: Body) => boolean,
 ): RaycastHit | null {
-  const l = Math.hypot(direction.x, direction.y)
+  const l = Math.sqrt(direction.x * direction.x + direction.y * direction.y)
   if (l < 1e-12) return null
   const d = { x: direction.x / l, y: direction.y / l }
   let best: RaycastHit | null = null

@@ -81,7 +81,9 @@ export class DistanceJoint extends Joint {
     const worldB = desc.anchorB ?? b.position
     this.localAnchorA = toLocal(worldA, a.position, a.angle)
     this.localAnchorB = toLocal(worldB, b.position, b.angle)
-    this.length = desc.length ?? Math.hypot(worldB.x - worldA.x, worldB.y - worldA.y)
+    const spanX = worldB.x - worldA.x
+    const spanY = worldB.y - worldA.y
+    this.length = desc.length ?? Math.sqrt(spanX * spanX + spanY * spanY)
     this.stiffness = desc.stiffness ?? 0
     this.damping = desc.damping ?? 0
   }
@@ -93,7 +95,7 @@ export class DistanceJoint extends Joint {
     this.rB = this.armFor(b, this.localAnchorB)
     let dx = b.worldCenter.x + this.rB.x - a.worldCenter.x - this.rA.x
     let dy = b.worldCenter.y + this.rB.y - a.worldCenter.y - this.rA.y
-    const l = Math.hypot(dx, dy)
+    const l = Math.sqrt(dx * dx + dy * dy)
     if (l > 1e-9) {
       dx /= l
       dy /= l
@@ -157,7 +159,7 @@ export class DistanceJoint extends Joint {
     const rB = this.armFor(b, this.localAnchorB)
     let dx = b.worldCenter.x + rB.x - a.worldCenter.x - rA.x
     let dy = b.worldCenter.y + rB.y - a.worldCenter.y - rA.y
-    const l = Math.hypot(dx, dy)
+    const l = Math.sqrt(dx * dx + dy * dy)
     if (l < 1e-9) return true
     dx /= l
     dy /= l
@@ -373,12 +375,12 @@ export class RevoluteJoint extends Joint {
       b.worldCenter.y += mB * py
       b.angle += iB * (rB.x * py - rB.y * px)
     }
-    if (Math.hypot(cx, cy) > 0.005) ok = false
+    if (Math.sqrt(cx * cx + cy * cy) > 0.005) ok = false
     return ok
   }
 
   override totalImpulse(): number {
-    return Math.hypot(this.impulseX, this.impulseY)
+    return Math.sqrt(this.impulseX * this.impulseX + this.impulseY * this.impulseY)
   }
 
   override saveState(): Record<string, number> {
@@ -504,7 +506,7 @@ export class MouseJoint extends Joint {
     this.impulseX += px
     this.impulseY += py
     const maxImpulse = h * this.maxForce
-    const mag = Math.hypot(this.impulseX, this.impulseY)
+    const mag = Math.sqrt(this.impulseX * this.impulseX + this.impulseY * this.impulseY)
     if (mag > maxImpulse) {
       const s = maxImpulse / mag
       this.impulseX *= s
@@ -523,7 +525,7 @@ export class MouseJoint extends Joint {
   }
 
   override totalImpulse(): number {
-    return Math.hypot(this.impulseX, this.impulseY)
+    return Math.sqrt(this.impulseX * this.impulseX + this.impulseY * this.impulseY)
   }
 
   override saveState(): Record<string, number> {

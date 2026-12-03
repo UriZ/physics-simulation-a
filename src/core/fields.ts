@@ -40,7 +40,7 @@ export function applyFields(
         if (b.isStatic) continue
         const dx = b.worldCenter.x - d.center.x
         const dy = b.worldCenter.y - d.center.y
-        const r = Math.hypot(dx, dy)
+        const r = Math.sqrt(dx * dx + dy * dy)
         if (r > d.radius || r < 1e-9) continue
         const falloff = 1 - r / d.radius
         const j = (d.impulse * falloff) / r
@@ -66,7 +66,7 @@ export function applyFields(
           if (!inRegion(d.region, c)) break
           const dx = d.center.x - c.x
           const dy = d.center.y - c.y
-          let r = Math.hypot(dx, dy)
+          let r = Math.sqrt(dx * dx + dy * dy)
           if (r < 1e-9) break
           const ux = dx / r
           const uy = dy / r

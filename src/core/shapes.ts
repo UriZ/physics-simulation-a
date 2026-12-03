@@ -104,7 +104,8 @@ function buildPrimitive(desc: PrimitiveShapeDesc, partPosition: Vec2, partAngle:
     if (!(desc.radius > 0)) throw new Error('circle radius must be > 0')
     const center = { x: partPosition.x, y: partPosition.y }
     const area = Math.PI * desc.radius * desc.radius
-    const momentOrigin = area * (0.5 * desc.radius * desc.radius + center.x * center.x + center.y * center.y)
+    const momentOrigin =
+      area * (0.5 * desc.radius * desc.radius + center.x * center.x + center.y * center.y)
     return {
       kind: 'circle',
       center,

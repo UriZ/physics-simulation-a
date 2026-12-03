@@ -369,7 +369,7 @@ export class WorldImpl implements World {
         if (b.isStatic || b.asleep) continue
         const dx = b.velocity.x * h
         const dy = b.velocity.y * h
-        const ratio = Math.hypot(dx, dy) / Math.max(b.minExtent, 1e-6)
+        const ratio = Math.sqrt(dx * dx + dy * dy) / Math.max(b.minExtent, 1e-6)
         if (ratio <= 1.5 || ratio <= worst) continue
         // Only pay for sub-stepping if the swept volume actually meets
         // something: a body flying through empty space cannot tunnel.
@@ -414,7 +414,8 @@ export class WorldImpl implements World {
       b.velocity.y += this.gravity.y * b.gravityScale * h
     }
     if (this.fieldList.length > 0) {
-      applyFields(this.fieldList, this.bodyList, h, Math.hypot(this.gravity.x, this.gravity.y))
+      const g = Math.sqrt(this.gravity.x * this.gravity.x + this.gravity.y * this.gravity.y)
+      applyFields(this.fieldList, this.bodyList, h, g)
       for (let i = this.fieldList.length - 1; i >= 0; i--) {
         if (this.fieldList[i].consumed) this.fieldList.splice(i, 1)
       }
@@ -435,7 +436,7 @@ export class WorldImpl implements World {
       if (b.isStatic || b.asleep) continue
       let dx = b.velocity.x * h
       let dy = b.velocity.y * h
-      const trans = Math.hypot(dx, dy)
+      const trans = Math.sqrt(dx * dx + dy * dy)
       if (trans > MAX_TRANSLATION) {
         const s = MAX_TRANSLATION / trans
         dx *= s
@@ -452,7 +453,7 @@ export class WorldImpl implements World {
       // Conservative advancement for very fast bodies: never translate past
       // the first thing in the way. The contact is then resolved next step
       // (speculative contacts make that a touching pair, not a jump).
-      const motion = Math.hypot(dx, dy)
+      const motion = Math.sqrt(dx * dx + dy * dy)
       if (motion > 0.5 * b.minExtent) {
         const hit = raycastWorld(
           this.bodyList,
@@ -568,7 +569,7 @@ export class WorldImpl implements World {
       if (b.isStatic) continue
       if (
         b.neverSleep ||
-        Math.hypot(b.velocity.x, b.velocity.y) > SLEEP_LINEAR ||
+        Math.sqrt(b.velocity.x * b.velocity.x + b.velocity.y * b.velocity.y) > SLEEP_LINEAR ||
         Math.abs(b.angularVelocity) > SLEEP_ANGULAR
       ) {
         b.sleepTime = 0
@@ -753,7 +754,14 @@ export class WorldImpl implements World {
         if (at === 'contact') pos = p.point
         else pos = target(at)?.position
         const desc: BodyDesc = { ...action.body }
-        if (pos) desc.position = { x: pos.x + (desc.position?.x ?? 0), y: pos.y + (desc.position?.y ?? 0) }
+        if (pos) {
+          // `at` anchors the spawn; the descriptor's own position is the
+          // offset from that anchor.
+          desc.position = {
+            x: pos.x + (desc.position?.x ?? 0),
+            y: pos.y + (desc.position?.y ?? 0),
+          }
+        }
         // Spawned bodies never reuse an explicit id (it would collide on the
         // second firing); the world assigns a fresh one.
         delete desc.id

@@ -15,12 +15,12 @@ export const crossSV = (s: number, a: Vec2): Vec2 => ({ x: -s * a.y, y: s * a.x 
 export const crossVS = (a: Vec2, s: number): Vec2 => ({ x: s * a.y, y: -s * a.x })
 export const lenSq = (a: Vec2): number => a.x * a.x + a.y * a.y
 export const len = (a: Vec2): number => Math.sqrt(a.x * a.x + a.y * a.y)
-export const dist = (a: Vec2, b: Vec2): number => Math.hypot(a.x - b.x, a.y - b.y)
 export const distSq = (a: Vec2, b: Vec2): number => {
   const dx = a.x - b.x
   const dy = a.y - b.y
   return dx * dx + dy * dy
 }
+export const dist = (a: Vec2, b: Vec2): number => Math.sqrt(distSq(a, b))
 
 export function normalize(a: Vec2): Vec2 {
   const l = Math.sqrt(a.x * a.x + a.y * a.y)
