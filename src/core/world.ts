@@ -430,6 +430,28 @@ export class WorldImpl implements World {
         dAngle *= s
         b.angularVelocity *= s
       }
+      // Conservative advancement for very fast bodies: never translate past
+      // the first thing in the way. The contact is then resolved next step
+      // (speculative contacts make that a touching pair, not a jump).
+      const motion = Math.hypot(dx, dy)
+      if (motion > 0.5 * b.minExtent) {
+        const hit = raycastWorld(
+          this.bodyList,
+          b.worldCenter,
+          { x: dx, y: dy },
+          motion + b.minExtent,
+          (o) =>
+            o !== b && !o.isSensor && (o.layer & b.mask) !== 0 && (b.layer & o.mask) !== 0,
+        )
+        if (hit) {
+          const allowed = hit.fraction - b.minExtent - LINEAR_SLOP
+          if (allowed < motion) {
+            const s = Math.max(allowed, 0) / motion
+            dx *= s
+            dy *= s
+          }
+        }
+      }
       b.worldCenter.x += dx
       b.worldCenter.y += dy
       b.angle += dAngle
@@ -798,13 +820,15 @@ export class WorldImpl implements World {
 
     const contacts: NonNullable<Scene['runtime']>['contacts'] = []
     for (const c of this.contactMgr.contacts.values()) {
-      if (c.warm.size === 0) continue
+      // Touching sensor pairs carry no impulses but must be restored, or a
+      // reloaded scene fires sensorEnter again for bodies already inside.
+      if (!c.touching && c.warm.size === 0) continue
       const points = [...c.warm.entries()].map(([id, imp]) => ({
         id,
         normalImpulse: imp.n,
         tangentImpulse: imp.t,
       }))
-      contacts.push({ a: c.a.id, b: c.b.id, si: c.si, sj: c.sj, points })
+      contacts.push({ a: c.a.id, b: c.b.id, si: c.si, sj: c.sj, touching: c.touching, points })
     }
 
     return {
@@ -873,7 +897,7 @@ export class WorldImpl implements World {
       const b = this.byId.get(cs.b)
       if (!a || !b) continue
       const c = new Contact(a, b, cs.si, cs.sj)
-      c.touching = true
+      c.touching = cs.touching !== false
       for (const p of cs.points) {
         c.warm.set(p.id, { n: p.normalImpulse, t: p.tangentImpulse })
       }

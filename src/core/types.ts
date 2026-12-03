@@ -215,6 +215,7 @@ export interface SceneRuntime {
     b: string
     si: number
     sj: number
+    touching?: boolean
     points: Array<{ id: number; normalImpulse: number; tangentImpulse: number }>
   }>
   joints?: Array<{ index: number; impulse?: number; motorImpulse?: number; limitImpulse?: number }>

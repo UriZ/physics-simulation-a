@@ -11,6 +11,7 @@ export function raycastWorld(
   origin: Vec2,
   direction: Vec2,
   maxDistance = Infinity,
+  filter?: (b: Body) => boolean,
 ): RaycastHit | null {
   const l = Math.hypot(direction.x, direction.y)
   if (l < 1e-12) return null
@@ -19,6 +20,7 @@ export function raycastWorld(
   let bestT = maxDistance
 
   for (const b of bodies) {
+    if (filter && !filter(b)) continue
     for (const s of b.shapes) {
       // Work in the body's local frame.
       const o = toLocal(origin, b.position, b.angle)
