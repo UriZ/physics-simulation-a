@@ -186,12 +186,14 @@ write('01-projectile.json', {
   const topY = 5
   const bodies: BodyDesc[] = [groundBody(40, 0.5)]
   const joints: Scene['joints'] = []
-  // A 2 mm gap between neighbours (0.7% of a radius, visually touching).
-  // With the balls exactly touching, all four contacts are simultaneous and an
-  // iterative solver resolves them as one elastic block: the last three balls
-  // then swing out together. A hair of clearance lets the impulse travel pair
-  // by pair, which is the behaviour the scene is meant to show.
-  const gap = 0.002
+  // A 3 cm gap between neighbours - 5% of a ball's diameter, about three
+  // pixels on screen. With the balls touching (or closer together than the
+  // engine's 2 cm speculative contact margin) all four contacts are live at
+  // once, and an iterative solver then resolves them as a single elastic
+  // block: the last three balls leave together. Clearance wider than the
+  // speculative margin lets the impulse travel pair by pair across steps,
+  // which is the behaviour this scene exists to show.
+  const gap = 0.03
   for (let i = 0; i < 5; i++) {
     const x = (i - 2) * (2 * r + gap)
     const anchor = { x, y: topY }

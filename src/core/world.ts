@@ -2,6 +2,7 @@ import { Body, DEFAULT_DENSITY, DEFAULT_FRICTION, DEFAULT_RESTITUTION } from './
 import { Broadphase } from './broadphase.ts'
 import { emptyWorldManifold, LINEAR_SLOP } from './collide.ts'
 import {
+  applyRestitution,
   Contact,
   ContactManager,
   prepareContacts,
@@ -429,6 +430,7 @@ export class WorldImpl implements World {
       for (const j of this.jointList) j.solveVelocity(h)
       solveContactVelocities(contacts)
     }
+    applyRestitution(contacts)
     storeImpulses(contacts)
 
     // Integrate positions.
@@ -455,16 +457,17 @@ export class WorldImpl implements World {
       // (speculative contacts make that a touching pair, not a jump).
       const motion = Math.sqrt(dx * dx + dy * dy)
       if (motion > 0.5 * b.minExtent) {
+        const reach = b.extentAlong(dx / motion, dy / motion)
         const hit = raycastWorld(
           this.bodyList,
           b.worldCenter,
           { x: dx, y: dy },
-          motion + b.minExtent,
+          motion + reach,
           (o) =>
             o !== b && !o.isSensor && (o.layer & b.mask) !== 0 && (b.layer & o.mask) !== 0,
         )
         if (hit) {
-          const allowed = hit.fraction - b.minExtent - LINEAR_SLOP
+          const allowed = hit.fraction - reach - LINEAR_SLOP
           if (allowed < motion) {
             const s = Math.max(allowed, 0) / motion
             dx *= s

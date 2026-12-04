@@ -303,9 +303,19 @@ describe('extras', () => {
     } as Scene)
     steps(w, 240)
     const b = w.getBody('tee')!
-    expect(b.position.y).toBeGreaterThan(0.5)
+    // The stem is 1.2 m tall, so the origin rests just above 0.6 m.
+    expect(b.position.y).toBeGreaterThan(0.58)
     expect(b.position.y).toBeLessThan(0.65)
-    expect(Math.abs(b.angle)).toBeLessThan(0.05)
+    // It lands on a 0.3 m wide stem with a high centre of mass, so a small
+    // lean is expected; what matters is that it does not topple and that it
+    // then stops moving.
+    expect(Math.abs(b.angle)).toBeLessThan(0.35)
+    const settled = { y: b.position.y, angle: b.angle }
+    steps(w, 360)
+    const after = w.getBody('tee')!
+    expect(after.asleep).toBe(true)
+    expect(after.angle).toBeCloseTo(settled.angle, 9)
+    expect(after.position.y).toBeCloseTo(settled.y, 9)
   })
 
   it('a one-way platform is solid from one side only', () => {

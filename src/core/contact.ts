@@ -27,7 +27,12 @@ export interface ContactPointState {
   tangentImpulse: number
   normalMass: number
   tangentMass: number
+  /** speculative term only: the closing speed this point may still allow */
   velocityBias: number
+  /** approach speed measured before the solve, used for restitution */
+  relativeVelocity: number
+  /** largest normal impulse this point carried during the solve */
+  maxNormalImpulse: number
   point: Vec2
 }
 
@@ -252,6 +257,8 @@ export class ContactManager {
         normalMass: 0,
         tangentMass: 0,
         velocityBias: 0,
+        relativeVelocity: 0,
+        maxNormalImpulse: 0,
         point: { x: wm.points[i].x, y: wm.points[i].y },
       })
     }
@@ -307,14 +314,15 @@ export function prepareContacts(contacts: Contact[], invDt: number, warmStart: b
       const vby = b.velocity.y + b.angularVelocity * p.rBx
       const vRel = (vbx - vax) * n.x + (vby - vay) * n.y
 
-      if (p.separation > 0) {
-        // Speculative contact: allow closing at most fast enough to just touch.
-        p.velocityBias = -p.separation * invDt
-      } else if (vRel < -RESTITUTION_THRESHOLD) {
-        p.velocityBias = -c.restitution * vRel
-      } else {
-        p.velocityBias = 0
-      }
+      // Speculative contact: allow closing only fast enough to just touch.
+      // Restitution is NOT folded in here - a fast body is usually stopped by
+      // the speculative constraint (or by the continuous-collision clamp)
+      // before it ever penetrates, and bouncing off the approach speed
+      // measured at that moment would lose the bounce entirely. It is applied
+      // after the solve instead, from the speed recorded here.
+      p.velocityBias = p.separation > 0 ? -p.separation * invDt : 0
+      p.relativeVelocity = vRel
+      p.maxNormalImpulse = 0
 
       if (!warmStart) {
         p.normalImpulse = 0
@@ -422,6 +430,7 @@ export function solveContactVelocities(contacts: Contact[]): void {
       const newImpulse = Math.max(p.normalImpulse + lambda, 0)
       lambda = newImpulse - p.normalImpulse
       p.normalImpulse = newImpulse
+      if (newImpulse > p.maxNormalImpulse) p.maxNormalImpulse = newImpulse
       const px = lambda * n.x
       const py = lambda * n.y
       a.velocity.x -= a.invMass * px
@@ -512,6 +521,43 @@ function solveNormalBlock(c: Contact): void {
     (p1.rBx * (d1 * n.y) - p1.rBy * (d1 * n.x) + p2.rBx * (d2 * n.y) - p2.rBy * (d2 * n.x))
   p1.normalImpulse = x1
   p2.normalImpulse = x2
+  if (x1 > p1.maxNormalImpulse) p1.maxNormalImpulse = x1
+  if (x2 > p2.maxNormalImpulse) p2.maxNormalImpulse = x2
+}
+
+/**
+ * Restitution pass, run once after the velocity iterations. Only points that
+ * actually carried a normal impulse bounce, and they bounce off the approach
+ * speed measured before the solve.
+ */
+export function applyRestitution(contacts: Contact[]): void {
+  for (const c of contacts) {
+    if (c.restitution === 0) continue
+    const a = c.a
+    const b = c.b
+    const n = c.normal
+    for (const p of c.points) {
+      if (p.relativeVelocity > -RESTITUTION_THRESHOLD || p.maxNormalImpulse === 0) continue
+      const vax = a.velocity.x - a.angularVelocity * p.rAy
+      const vay = a.velocity.y + a.angularVelocity * p.rAx
+      const vbx = b.velocity.x - b.angularVelocity * p.rBy
+      const vby = b.velocity.y + b.angularVelocity * p.rBx
+      const vn = (vbx - vax) * n.x + (vby - vay) * n.y
+      let lambda = -p.normalMass * (vn + c.restitution * p.relativeVelocity)
+      const newImpulse = Math.max(p.normalImpulse + lambda, 0)
+      lambda = newImpulse - p.normalImpulse
+      p.normalImpulse = newImpulse
+      if (newImpulse > p.maxNormalImpulse) p.maxNormalImpulse = newImpulse
+      const px = lambda * n.x
+      const py = lambda * n.y
+      a.velocity.x -= a.invMass * px
+      a.velocity.y -= a.invMass * py
+      a.angularVelocity -= a.invInertia * (p.rAx * py - p.rAy * px)
+      b.velocity.x += b.invMass * px
+      b.velocity.y += b.invMass * py
+      b.angularVelocity += b.invInertia * (p.rBx * py - p.rBy * px)
+    }
+  }
 }
 
 export function storeImpulses(contacts: Contact[]): void {

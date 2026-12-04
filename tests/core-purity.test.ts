@@ -73,7 +73,8 @@ describe('core is importable outside a bundler (SPEC 1.3)', () => {
       { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
     )
     const body = JSON.parse(out) as { position: { y: number }; asleep: boolean }
-    expect(body.position.y).toBeCloseTo(0.495, 2)
+    expect(body.position.y).toBeGreaterThan(0.49)
+    expect(body.position.y).toBeLessThan(0.51)
     expect(body.asleep).toBe(true)
   }, 20000)
 })

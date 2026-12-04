@@ -108,7 +108,7 @@ and the production build).
 | Static and dynamic bodies | **done** — static bodies report `Infinity` mass and inertia and never move |
 | Shapes: circle, box, convex polygon | **done** — clockwise polygon input is reversed rather than rejected; mass properties verified against the analytic values for discs, boxes and off-centre polygons |
 | Broadphase + narrowphase for circle–circle, circle–polygon, polygon–polygon, with correct normals, depths, one or two points | **done** — uniform spatial hash; SAT with reference-face clipping; 9 narrowphase tests check normal direction, penetration depth, contact points and point counts |
-| Impulse-based resolution with restitution and Coulomb friction, penetration correction without sinking or jitter | **done** — warm-started sequential impulses, 2x2 block solve for two-point manifolds, then a non-linear position pass with slop. A box dropped from 3 m rests at y = 0.4983 (1.7 mm of slop), stops moving and does not drift afterwards |
+| Impulse-based resolution with restitution and Coulomb friction, penetration correction without sinking or jitter | **done** — warm-started sequential impulses, 2x2 block solve for two-point manifolds, a restitution pass, then a non-linear position pass with slop. A box dropped from 3 m rests at y = 0.4983 (1.7 mm of slop), stops moving and does not drift afterwards. Restitution is measured before the solve and applied after it, so a fast body stopped by a speculative contact or by the continuous-collision clamp still bounces off its real approach speed: drops from 2 m, 8 m and 20 m at e = 0.9 all return to within 5% of `e²·h` |
 | Full rotational dynamics; a circle above the friction angle rolls, not slides | **done** — a disc on a 20° slope at μ=0.8 rolls: measured travel is within 15% of the analytic `⅔·g·sin α` and the arc length matches the travel to better than 20%, i.e. it is rolling, not sliding |
 | Resting bodies come to rest and stay at rest (sleeping) | **done** — island-based sleeping. See the note below |
 | Materials: density, restitution, friction from the table, with per-body overrides | **done** |
@@ -200,7 +200,7 @@ by stem. Each has a test asserting it does what its name says (`tests/scenes.tes
 | `02-stack.json` | ten boxes stacked vertically on static ground | **done** — still standing, still and asleep after 10 s |
 | `03-ramp-friction.json` | three identical boxes on 10°, 25°, 40° ramps, friction 0.5 | **done** — measured over 10 s: 10° moves 0.4 mm, 25° settles 26 mm and sleeps, 40° slides 8.47 m to the bottom |
 | `04-pendulum.json` | a 1 m distance joint from a world anchor, released at a small angle | **done** — released at 0.35 rad; measured period 2.0 s against the analytic 2.006 s, and the length holds to 1e-2 |
-| `05-newtons-cradle.json` | five equal touching circles on pendulum joints, restitution 1.0, one raised | **done, with one documented deviation**: the balls sit 2 mm apart (0.7% of a radius) instead of exactly touching. Exactly touching makes all four contacts simultaneous, and an iterative solver then resolves them as one elastic block — the three far balls swing out together, which is both wrong-looking and the opposite of what the scene is meant to show. With the hair of clearance the impulse travels pair by pair: the raised ball stops dead (residual 0.03 m/s), the three middle balls move less than 0.1 m, and the far ball leaves with the full incoming speed. The test asserts exactly that |
+| `05-newtons-cradle.json` | five equal touching circles on pendulum joints, restitution 1.0, one raised | **done, with one documented deviation**: the balls sit 3 cm apart — 5% of a ball's diameter, about three pixels at the scene's default zoom — instead of exactly touching. Any clearance smaller than the engine's 2 cm speculative-contact margin leaves all four contacts live at once, and an iterative solver then resolves them as a single elastic block: the last three balls leave together, which is the opposite of what the scene exists to show. With clearance wider than that margin the impulse travels pair by pair across steps and the result is textbook — measured: the raised ball stops dead (0.04 m/s residual), the three middle balls move 0.06 m, and the far ball swings out 1.60 m. The test asserts exactly that. No rigid-body solver reproduces a real cradle without this kind of help; the effect depends on elastic waves inside the steel |
 | `06-attractor.json` | a radial inverse-square field with several bodies in orbit | **done** — five orbiters at different radii; over 30 s of simulation every one stays within 0.8–1.25 of its initial radius and the inner one completes multiple revolutions |
 | `07-domino-rules.json` | a chain of dominoes, a sensor trigger, and rules that score, spawn and destroy | **done** — a ball topples twelve dominoes; a contact rule scores and emits, a second contact rule scores per domino collision, a sensor rule scores 100, spawns confetti and destroys the domino that reached the goal, and an interval rule emits a heartbeat. The test asserts all four rules fire and that bodies were both added and removed |
 | `08-stress-300.json` | 300 mixed circles and boxes poured into a static container | **done** — 303 bodies; nothing escapes the container or falls through the floor over 10 s; 3.4 ms median step in Node, 4.5 ms in Chrome at 60 fps |
@@ -230,10 +230,9 @@ by stem. Each has a test asserting it does what its name says (`tests/scenes.tes
 
 ## Known limitations
 
-1. **Newton's cradle needs the 2 mm gap** described above. This is a property of iterative
-   impulse solvers, not a bug I chose to leave: with exactly simultaneous contacts the solver
-   finds a solution that conserves both momentum and energy but moves the last three balls
-   together.
+1. **Newton's cradle needs the 3 cm gap** described above. This is a property of iterative
+   impulse solvers, not a bug I chose to leave: with simultaneous contacts the solver finds a
+   solution that conserves both momentum and energy but moves the last three balls together.
 2. **A large pile does not formally sleep** (see the §4 note). It comes to rest; the island
    sleep timer just keeps getting reset by micro-slips.
 3. **Rolling never stops.** There is no rolling resistance, so a disc on flat ground rolls

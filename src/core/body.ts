@@ -3,6 +3,14 @@ import { toWorld } from './math.ts'
 import { buildShapes, computeMass, shapeAABB, shapeMinExtent, type Shape } from './shapes.ts'
 import type { BodyDesc, BodyState, Vec2 } from './types.ts'
 
+/**
+ * Broadphase AABBs are fattened by this much. It must exceed the speculative
+ * contact margin, or a body held just short of a surface (by a speculative
+ * contact or by the continuous-collision clamp) would produce no broadphase
+ * pair, and so never collide at all.
+ */
+export const AABB_MARGIN = 0.05
+
 export const DEFAULT_DENSITY = 1
 export const DEFAULT_RESTITUTION = 0.2
 export const DEFAULT_FRICTION = 0.3
@@ -141,10 +149,29 @@ export class Body {
       if (tmp.maxX > maxX) maxX = tmp.maxX
       if (tmp.maxY > maxY) maxY = tmp.maxY
     }
-    this.aabb.minX = minX
-    this.aabb.minY = minY
-    this.aabb.maxX = maxX
-    this.aabb.maxY = maxY
+    this.aabb.minX = minX - AABB_MARGIN
+    this.aabb.minY = minY - AABB_MARGIN
+    this.aabb.maxX = maxX + AABB_MARGIN
+    this.aabb.maxY = maxY + AABB_MARGIN
+  }
+
+  /** Half-extent of the body along a unit direction, from its centre of mass. */
+  extentAlong(dx: number, dy: number): number {
+    let best = 0
+    for (const s of this.shapes) {
+      if (s.kind === 'circle') {
+        const c = toWorld(s.center, this.position, this.angle)
+        const d = (c.x - this.worldCenter.x) * dx + (c.y - this.worldCenter.y) * dy + s.radius
+        if (d > best) best = d
+        continue
+      }
+      for (const v of s.verts) {
+        const w = toWorld(v, this.position, this.angle)
+        const d = (w.x - this.worldCenter.x) * dx + (w.y - this.worldCenter.y) * dy
+        if (d > best) best = d
+      }
+    }
+    return best
   }
 
   get awake(): boolean {
