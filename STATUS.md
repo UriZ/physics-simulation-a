@@ -165,7 +165,7 @@ done**.
 | Grab and drag a body while running, as a physical constraint | **done** — a soft, force-limited mouse joint added to the core. Verified in Chrome: dragging a box out of the stack topples the stack; the jsdom test asserts a joint exists during the drag, that the dragged body pushes a neighbour along, and that the joint is removed on release. While **paused**, dragging moves the body directly instead, which is the right behaviour for editing — that is a deliberate choice, not a fallback |
 | Save to `.json`; load by drop, by picker, and by `?scene=` | **done** |
 | A scene menu that loads each of the eight benchmark scenes | **done** — reachable by filename stem |
-| Debug overlay with individually toggleable layers: contacts and normals, AABBs or broadphase cells, velocity vectors, body/contact counts, step time, FPS, sleep state | **done** — nine toggles (contacts, AABBs, velocity, broadphase cells, sleep tint, joints, fields, trails, centres of mass) and a stats readout with fps, step ms, bodies, dynamic, contacts, asleep, steps, sim time, joints, fields, score and render resolution |
+| Debug overlay with individually toggleable layers: contacts and normals, AABBs or broadphase cells, velocity vectors, body/contact counts, step time, FPS, sleep state | **done** — nine toggles (contacts with normals, AABBs — the fattened broadphase ones, velocity, broadphase cells, sleep tint, joints, fields, trails, centres of mass) and a stats readout with fps, step ms, bodies, dynamic, contacts, asleep, steps, sim time, joints, fields, score and render resolution |
 | 60 fps with 200 interacting dynamic bodies on a 2019-era laptop | **done**, with a caveat about the reference machine. Measured in Chrome at the end of the work: 200 dynamic bodies in a container (418 contacts) hold a 16.8 ms median frame — 60 fps — with 2.4 ms of that in `step()`, at full render resolution. 300 dynamic bodies (609 contacts) hold 15.9 ms frames with 4.7 ms steps. I could not test on 2019 hardware; the physics headroom is large (a step is under a third of the frame), and the renderer trades backing-store resolution automatically if frames exceed 18.5 ms, which is what keeps the 300-body scene at 60 fps here |
 | Keyboard shortcuts for frequent actions, discoverable in the app | **done** — `?` or the toolbar "?" opens a shortcut list; every button carries its shortcut in its tooltip; the hint bar describes the active tool |
 | `README.md` with how to run it, an architecture overview, and the status of every MUST/SHOULD | **done** |
@@ -174,8 +174,8 @@ done**.
 
 | Requirement | Status |
 |---|---|
-| A rule editor: build and edit `RuleDesc` through the UI | **done** — add and delete rules, switch between contact/sensor/interval, edit the tags or the interval, add actions, switch action kinds, and edit each action's parameters. **Partial in one respect**: the `spawn` action is added with fixed parameters (a 0.15 m rubber circle at the contact point with a 4 s lifetime) and its body descriptor cannot be edited in the UI — change it in the JSON |
-| Placement tools for fields and joints | **done** — the joint tool clicks body-to-body or body-to-world and creates a distance joint; the field tool drops a radial attractor. **Partial in one respect**: only those two kinds are placeable; revolute joints, soft joints and the other field kinds are authored in JSON |
+| A rule editor: build and edit `RuleDesc` through the UI | **done** — add and delete rules, switch between contact/sensor/interval, edit the tags or the interval, add actions, switch action kinds, and edit each action's parameters. Limitation worth stating: the `spawn` action is added with fixed parameters (a 0.15 m rubber circle at the contact point with a 4 s lifetime) and its body descriptor cannot be edited in the UI — change it in the JSON |
+| Placement tools for fields and joints | **done** — the joint tool clicks body-to-body or body-to-world and creates a distance joint; the field tool drops a radial attractor. Limitation worth stating: only those two kinds are placeable; revolute joints, soft joints and the other field kinds are authored in JSON |
 | Undo / redo | **done** — whole-scene snapshots around every structural edit (create, delete, inspector change, rule change, joint/field placement, scene load), 60 deep |
 | Rewind: record the last N seconds and scrub back | **done** — 20 s at 10 Hz; the slider scrubs and pauses, and pressing play continues from the frame you are looking at, dropping the newer ones |
 | Trajectory trails for selected bodies | **done** — toggleable layer, trails the selected body for the last 4 s |
@@ -240,8 +240,10 @@ by stem. Each has a test asserting it does what its name says (`tests/scenes.tes
    until something stops it. That is correct for ideal rigid bodies but means, for instance,
    that the pusher ball in `07-domino-rules` keeps drifting slowly after the chain falls.
 4. **Sub-stepping is capped** at four sub-steps per fixed step. Beyond roughly 6× an object's
-   own size per step the conservative-advancement clamp takes over, which stops the body short
-   of the obstacle and resolves the contact on the next step; the bounce is then one step late.
+   own size per step the conservative-advancement clamp takes over: the body stops a slop
+   width short of the obstacle and the contact resolves on the following step. The rebound
+   speed is still correct (restitution works off the recorded approach speed), but the impact
+   lands one step later than it physically would.
 5. **Compound bodies, buoyancy, conveyors, one-way platforms, revolute joints and the
    non-radial field kinds have no UI** — they are core features authored in JSON.
 6. **Touch is untested on real hardware** (see §5 SHOULD).
