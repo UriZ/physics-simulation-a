@@ -15,7 +15,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # static bundle in dist/
 npm run preview    # serve the built bundle
-npm test           # 116 tests (vitest)
+npm test           # 117 tests (vitest)
 npm run scenes     # re-author the benchmark scenes in scenes/
 ```
 

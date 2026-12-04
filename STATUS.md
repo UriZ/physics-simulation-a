@@ -10,7 +10,7 @@ leaves a 2 mm gap between balls (§6 note), sleeping is island-based so a 300-bo
 stay technically awake while at rest (§4 note), and cross-machine bit-identity depends on the
 JS engine's `Math.cos`/`sin` (§1 note).
 
-`npm test` → **116 tests, 12 files, all passing**.
+`npm test` → **117 tests, 12 files, all passing**.
 
 ---
 
@@ -224,7 +224,7 @@ by stem. Each has a test asserting it does what its name says (`tests/scenes.tes
 | 1 | The working application | **done** |
 | 2 | `src/core/` honouring §1.3 and exporting §2 exactly | **done** |
 | 3 | The eight scenes in `scenes/` | **done** |
-| 4 | An automated test suite run by `npm test`, written alongside the code | **done** — 116 tests in 12 files, committed incrementally with the code they cover |
+| 4 | An automated test suite run by `npm test`, written alongside the code | **done** — 117 tests in 12 files, committed incrementally with the code they cover |
 | 5 | `README.md` plus the §7 hooks | **done** |
 | 6 | `STATUS.md` | **done** — this file |
 

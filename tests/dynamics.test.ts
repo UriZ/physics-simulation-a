@@ -109,6 +109,41 @@ describe('resting contacts', () => {
     expect(heights[2]).toBeLessThan(2)
   })
 
+  it('bounces off its real approach speed however fast the impact', () => {
+    // A fast body is usually stopped by a speculative contact or by the
+    // continuous-collision clamp before it ever penetrates. Restitution must
+    // still see the speed it was travelling at.
+    for (const [dropY, e] of [
+      [2, 0.9],
+      [8, 0.9],
+      [20, 0.9],
+      [8, 0.5],
+    ] as const) {
+      const w = world([
+        ground(0, 200, 0.5),
+        {
+          id: 'c',
+          shape: { kind: 'circle', radius: 0.25 },
+          position: { x: 0, y: dropY },
+          restitution: e,
+        },
+      ])
+      let landed = false
+      let peak = 0
+      for (let i = 0; i < 2400; i++) {
+        w.step()
+        const b = w.getBody('c')!
+        if (!landed && b.position.y < 0.26) landed = true
+        if (landed) peak = Math.max(peak, b.position.y)
+      }
+      // Ideal rebound height for coefficient e is e^2 times the drop height.
+      const ideal = 0.25 + e * e * (dropY - 0.25)
+      const ratio = (peak - 0.25) / (ideal - 0.25)
+      expect(ratio, `drop ${dropY} m at e=${e}`).toBeGreaterThan(0.9)
+      expect(ratio, `drop ${dropY} m at e=${e}`).toBeLessThan(1.1)
+    }
+  })
+
   it('a ten-box stack stays standing and still', () => {
     const bodies: BodyDesc[] = [ground(0, 20, 0.6)]
     for (let i = 0; i < 10; i++) {
