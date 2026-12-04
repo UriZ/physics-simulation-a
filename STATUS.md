@@ -28,8 +28,9 @@ JS engine's `Math.cos`/`sin` (§1 note).
 **Determinism caveat.** Two worlds built from the same scene and stepped the same number of
 times are bit-identical, verified over 300 steps on a scene with stacks, a pour, joints,
 fields, rules, sensors and sleeping (`tests/determinism.test.ts`). The step path uses only
-IEEE-754 arithmetic and `Math.sqrt` (both exactly specified) except for `Math.cos`/`Math.sin`
-in rotations and `Math.acos`/`Math.atan2` in buoyancy and raycasts. ECMAScript does not
+IEEE-754 arithmetic and `Math.sqrt` (both exactly specified) except for `Math.cos` and
+`Math.sin` in rotations, and `Math.acos`/`Math.sin` in the buoyancy field's circular-segment
+area (a grep over `src/core` finds no other transcendental call). ECMAScript does not
 specify those to the last bit, so cross-machine identity relies on the engine using the same
 implementation — true for V8 on any platform at a given version, not guaranteed across engine
 versions. `Math.hypot` (whose accuracy is less tightly pinned, and which is slower) was
@@ -108,7 +109,7 @@ and the production build).
 | Static and dynamic bodies | **done** — static bodies report `Infinity` mass and inertia and never move |
 | Shapes: circle, box, convex polygon | **done** — clockwise polygon input is reversed rather than rejected; mass properties verified against the analytic values for discs, boxes and off-centre polygons |
 | Broadphase + narrowphase for circle–circle, circle–polygon, polygon–polygon, with correct normals, depths, one or two points | **done** — uniform spatial hash; SAT with reference-face clipping; 9 narrowphase tests check normal direction, penetration depth, contact points and point counts |
-| Impulse-based resolution with restitution and Coulomb friction, penetration correction without sinking or jitter | **done** — warm-started sequential impulses, 2x2 block solve for two-point manifolds, a restitution pass, then a non-linear position pass with slop. A box dropped from 3 m rests at y = 0.4983 (1.7 mm of slop), stops moving and does not drift afterwards. Restitution is measured before the solve and applied after it, so a fast body stopped by a speculative contact or by the continuous-collision clamp still bounces off its real approach speed: drops from 2 m, 8 m and 20 m at e = 0.9 all return to within 5% of `e²·h` |
+| Impulse-based resolution with restitution and Coulomb friction, penetration correction without sinking or jitter | **done** — warm-started sequential impulses, 2x2 block solve for two-point manifolds, a restitution pass, then a non-linear position pass with slop. A box dropped from 3 m rests at y = 0.49897 (1 mm of slop), sleeps, and does not drift afterwards. Restitution is measured before the solve and applied after it, so a fast body stopped by a speculative contact or by the continuous-collision clamp still bounces off its real approach speed: drops from 2 m, 8 m and 20 m at e = 0.9 all return to within 5% of `e²·h` |
 | Full rotational dynamics; a circle above the friction angle rolls, not slides | **done** — a disc on a 20° slope at μ=0.8 rolls: measured travel is within 15% of the analytic `⅔·g·sin α` and the arc length matches the travel to better than 20%, i.e. it is rolling, not sliding |
 | Resting bodies come to rest and stay at rest (sleeping) | **done** — island-based sleeping. See the note below |
 | Materials: density, restitution, friction from the table, with per-body overrides | **done** |
@@ -123,9 +124,9 @@ and the production build).
 its island has been below the velocity thresholds for 0.4 s. A ten-box stack sleeps within
 about one second and stays asleep; 60 boxes in a shallow pile all sleep. In the 300-body
 stress scene the whole pile is a single island, and occasional micro-slips between round
-bodies keep resetting the island timer, so after 20 s only a handful of bodies are formally
-asleep even though the pile is at rest (total kinetic energy 4·10⁻³ J across 300 bodies, i.e.
-about 5 mm/s each). The perf test asserts rest by energy for that reason, and asserts formal
+bodies keep resetting the island timer, so after 20 s almost none of them are formally asleep
+even though the pile is at rest — the last measurement was 5·10⁻⁴ J of kinetic energy across
+300 bodies, a couple of millimetres per second each, with the fastest body at 0.02 m/s. The perf test asserts rest by energy for that reason, and asserts formal
 sleep for the stack and the 60-box pile.
 
 ### SHOULD
