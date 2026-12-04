@@ -6,7 +6,7 @@ Silicon laptop, Node 22.22, Chrome, unless stated otherwise.
 
 Summary: all §4 MUST, §4 SHOULD, §5 MUST and §5 SHOULD items are done. Six MAY items are
 also done. The honest caveats worth reading before the tables: the Newton's cradle scene
-leaves a 2 mm gap between balls (§6 note), sleeping is island-based so a 300-body pile can
+leaves a 3 cm gap between balls (§6 note), sleeping is island-based so a 300-body pile can
 stay technically awake while at rest (§4 note), and cross-machine bit-identity depends on the
 JS engine's `Math.cos`/`sin` (§1 note).
 
@@ -165,7 +165,7 @@ done**.
 | Save to `.json`; load by drop, by picker, and by `?scene=` | **done** |
 | A scene menu that loads each of the eight benchmark scenes | **done** — reachable by filename stem |
 | Debug overlay with individually toggleable layers: contacts and normals, AABBs or broadphase cells, velocity vectors, body/contact counts, step time, FPS, sleep state | **done** — nine toggles (contacts, AABBs, velocity, broadphase cells, sleep tint, joints, fields, trails, centres of mass) and a stats readout with fps, step ms, bodies, dynamic, contacts, asleep, steps, sim time, joints, fields, score and render resolution |
-| 60 fps with 200 interacting dynamic bodies on a 2019-era laptop | **done**, with a caveat about the reference machine. Measured in Chrome: 200 dynamic bodies in a container, median frame 16.7 ms (60 fps), 2.9 ms of that in `step()`. The 300-body benchmark scene runs at 4.5 ms per step and also holds 60 fps. I could not test on 2019 hardware; the physics headroom is large (a step is under a third of the frame), and the renderer trades backing-store resolution automatically if frames exceed 18.5 ms, which is what keeps the 300-body scene at 60 fps here |
+| 60 fps with 200 interacting dynamic bodies on a 2019-era laptop | **done**, with a caveat about the reference machine. Measured in Chrome at the end of the work: 200 dynamic bodies in a container (418 contacts) hold a 16.8 ms median frame — 60 fps — with 2.4 ms of that in `step()`, at full render resolution. 300 dynamic bodies (609 contacts) hold 15.9 ms frames with 4.7 ms steps. I could not test on 2019 hardware; the physics headroom is large (a step is under a third of the frame), and the renderer trades backing-store resolution automatically if frames exceed 18.5 ms, which is what keeps the 300-body scene at 60 fps here |
 | Keyboard shortcuts for frequent actions, discoverable in the app | **done** — `?` or the toolbar "?" opens a shortcut list; every button carries its shortcut in its tooltip; the hint bar describes the active tool |
 | `README.md` with how to run it, an architecture overview, and the status of every MUST/SHOULD | **done** |
 
@@ -203,7 +203,7 @@ by stem. Each has a test asserting it does what its name says (`tests/scenes.tes
 | `05-newtons-cradle.json` | five equal touching circles on pendulum joints, restitution 1.0, one raised | **done, with one documented deviation**: the balls sit 3 cm apart — 5% of a ball's diameter, about three pixels at the scene's default zoom — instead of exactly touching. Any clearance smaller than the engine's 2 cm speculative-contact margin leaves all four contacts live at once, and an iterative solver then resolves them as a single elastic block: the last three balls leave together, which is the opposite of what the scene exists to show. With clearance wider than that margin the impulse travels pair by pair across steps and the result is textbook — measured: the raised ball stops dead (0.04 m/s residual), the three middle balls move 0.06 m, and the far ball swings out 1.60 m. The test asserts exactly that. No rigid-body solver reproduces a real cradle without this kind of help; the effect depends on elastic waves inside the steel |
 | `06-attractor.json` | a radial inverse-square field with several bodies in orbit | **done** — five orbiters at different radii; over 30 s of simulation every one stays within 0.8–1.25 of its initial radius and the inner one completes multiple revolutions |
 | `07-domino-rules.json` | a chain of dominoes, a sensor trigger, and rules that score, spawn and destroy | **done** — a ball topples twelve dominoes; a contact rule scores and emits, a second contact rule scores per domino collision, a sensor rule scores 100, spawns confetti and destroys the domino that reached the goal, and an interval rule emits a heartbeat. The test asserts all four rules fire and that bodies were both added and removed |
-| `08-stress-300.json` | 300 mixed circles and boxes poured into a static container | **done** — 303 bodies; nothing escapes the container or falls through the floor over 10 s; 3.4 ms median step in Node, 4.5 ms in Chrome at 60 fps |
+| `08-stress-300.json` | 300 mixed circles and boxes poured into a static container | **done** — 303 bodies; nothing escapes the container or falls through the floor over 10 s; 4.6 ms median step in Node, 5.1 ms in Chrome while holding 60 fps |
 
 ---
 

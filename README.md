@@ -120,8 +120,8 @@ The full itemised report, including what is partial and what is missing, is in
 every §5 SHOULD is done, and several MAY items (raycast, explosions, breakable joints,
 collision layers, time scaling, body lifetimes) came along for the ride.
 
-Measured in Chrome on this machine: 200 interacting dynamic bodies at 60 fps with 2.9 ms
-steps; the 300-body benchmark also holds 60 fps (4.5 ms steps) once the renderer's adaptive
+Measured in Chrome on this machine: 200 interacting dynamic bodies at 60 fps with 2.4 ms
+steps; 300 dynamic bodies also hold 60 fps (4.7 ms steps) once the renderer's adaptive
 backing-store scaling kicks in.
 
 ## Automation hooks
